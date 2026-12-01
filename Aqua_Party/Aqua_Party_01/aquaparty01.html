@@ -1,0 +1,1727 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>AQUA BARK 海櫞 | Truth or Dare Roulette (/aquaparty01)</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Noto Serif TC/SC + Cinzel + Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            abyss: '#040D1A',
+            deepsea: '#07172E',
+            oceancard: '#0C2342',
+            gold: {
+              light: '#F7E7B4',
+              DEFAULT: '#D4AF37',
+              dark: '#9E7B1C',
+            }
+          },
+          fontFamily: {
+            serifDisplay: ['"Cinzel"', '"Noto Serif TC"', '"Noto Serif SC"', 'serif'],
+            sansBody: ['"Inter"', '"Noto Sans TC"', '"Noto Sans SC"', 'sans-serif'],
+          },
+          boxShadow: {
+            'gold-glow': '0 0 24px rgba(212, 175, 55, 0.28)',
+            'gold-strong': '0 0 36px rgba(212, 175, 55, 0.48)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #040D1A;
+      color: #F8FAFC;
+      font-family: 'Inter', 'Noto Sans TC', 'Noto Sans SC', sans-serif;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* 品牌深海背景波紋與星輝質感（呼應黃大仙廟視覺語言） */
+    .aqua-bg-pattern {
+      background:
+        radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.14) 0%, transparent 55%),
+        radial-gradient(circle at 85% 85%, rgba(14, 58, 110, 0.35) 0%, transparent 60%),
+        linear-gradient(180deg, #040D1A 0%, #07172E 50%, #040D1A 100%);
+    }
+
+    /* 玻璃擬態金邊卡片 */
+    .glass-gold-card {
+      background: linear-gradient(145deg, rgba(14, 37, 68, 0.85), rgba(6, 19, 38, 0.92));
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(247, 231, 180, 0.18);
+    }
+
+    /* 香檳金漸層按鈕 */
+    .btn-champagne {
+      background: linear-gradient(135deg, #F3E5AB 0%, #D4AF37 50%, #B08922 100%);
+      color: #051124;
+      font-weight: 700;
+      box-shadow: 0 4px 18px rgba(212, 175, 55, 0.35);
+      transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .btn-champagne:active {
+      transform: scale(0.97);
+    }
+    .btn-champagne:disabled {
+      opacity: 0.45;
+      filter: grayscale(0.5);
+      cursor: not-allowed;
+    }
+
+    /* 3D 翻牌動畫 */
+    .flip-reveal {
+      animation: cardReveal 0.55s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    }
+    @keyframes cardReveal {
+      0% {
+        opacity: 0;
+        transform: perspective(900px) rotateY(-75deg) scale(0.92);
+      }
+      100% {
+        opacity: 1;
+        transform: perspective(900px) rotateY(0deg) scale(1);
+      }
+    }
+
+    /* 自訂捲軸 */
+    ::-webkit-scrollbar {
+      width: 5px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #040D1A;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(212, 175, 55, 0.4);
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+
+<body class="aqua-bg-pattern min-h-screen flex flex-col justify-between selection:bg-gold selection:text-abyss">
+
+  <!-- 背景裝飾水波紋 SVG -->
+  <div class="fixed inset-0 pointer-events-none opacity-20 z-0 overflow-hidden">
+    <svg class="w-full h-full" viewBox="0 0 800 1200" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="400" cy="240" r="280" stroke="#D4AF37" stroke-width="0.8" stroke-dasharray="6 6"/>
+      <circle cx="400" cy="240" r="380" stroke="#D4AF37" stroke-width="0.5"/>
+      <circle cx="400" cy="240" r="490" stroke="#D4AF37" stroke-width="0.4" stroke-dasharray="3 9"/>
+      <path d="M-50 920 Q 200 860 400 920 T 850 920" stroke="#D4AF37" stroke-width="0.7"/>
+      <path d="M-50 960 Q 200 900 400 960 T 850 960" stroke="#D4AF37" stroke-width="0.5"/>
+    </svg>
+  </div>
+
+  <!-- 置頂導覽列：官網返回 + 路徑標識 + 繁/簡/英切換 + 音效開關 -->
+  <header class="sticky top-0 z-40 bg-abyss/90 backdrop-blur-md border-b border-gold/25 px-3 py-2.5">
+    <div class="max-w-lg mx-auto flex items-center justify-between gap-2">
+      <!-- 返回官網按鈕 -->
+      <a href="https://www.aqua-bark.com" target="_blank" rel="noopener noreferrer"
+         class="inline-flex items-center gap-1.5 text-xs sm:text-sm text-gold-light hover:text-gold transition px-2.5 py-1.5 rounded-full border border-gold/30 bg-deepsea/80">
+        <svg class="w-3.5 h-3.5 text-gold" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18"/>
+        </svg>
+        <span data-i18n="backHome">官網</span>
+      </a>
+
+      <!-- 中央品牌標識 -->
+      <div class="flex flex-col items-center">
+        <span class="font-serifDisplay text-xs sm:text-sm tracking-[0.2em] text-gold font-bold">AQUA BARK 海櫞</span>
+        <span id="routeBadge" class="text-[10px] tracking-widest text-gold-light/60 font-mono">/aquaparty01</span>
+      </div>
+
+      <!-- 右側：三語切換 & 靜音鍵 -->
+      <div class="flex items-center gap-1.5">
+        <div class="flex rounded-full bg-deepsea border border-gold/30 p-0.5 text-[11px] font-medium">
+          <button onclick="setLanguage('tc')" id="lang-tc" class="px-2 py-1 rounded-full transition">繁</button>
+          <button onclick="setLanguage('sc')" id="lang-sc" class="px-2 py-1 rounded-full transition">简</button>
+          <button onclick="setLanguage('en')" id="lang-en" class="px-2 py-1 rounded-full transition">EN</button>
+        </div>
+        <button onclick="toggleSound()" id="soundBtn" aria-label="Toggle Sound"
+                class="p-1.5 rounded-full border border-gold/30 bg-deepsea text-gold-light hover:text-gold">
+          <!-- Sound On Icon -->
+          <svg id="iconSoundOn" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19.114 5.636a9 9 0 010 12.728M16.463 8.288a5.25 5.25 0 010 7.424M6.75 8.25l4.72-4.72a.75.75 0 011.28.53v15.88a.75.75 0 01-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.507-1.938-1.354A9.01 9.01 0 012.25 12c0-.83.112-1.633.322-2.396C2.806 8.756 3.63 8.25 4.51 8.25H6.75z"/>
+          </svg>
+          <!-- Sound Off Icon -->
+          <svg id="iconSoundOff" class="w-4 h-4 hidden text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17.25 9.75L19.5 12m0 0l2.25 2.25M19.5 12l2.25-2.25M19.5 12l-2.25 2.25m-10.5-6l4.72-4.72a.75.75 0 011.28.53v15.88a.75.75 0 01-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.507-1.938-1.354A9.01 9.01 0 012.25 12c0-.83.112-1.633.322-2.396C2.806 8.756 3.63 8.25 4.51 8.25H6.75z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 主內容容器 -->
+  <main class="relative z-10 flex-1 w-full max-w-lg mx-auto px-4 py-5 flex flex-col">
+
+    <!-- 標題徽章區 -->
+    <div class="text-center mb-5">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-gold/40 bg-gold/10 text-gold-light text-xs tracking-widest mb-2">
+        <span>CARD 01</span>
+        <span>•</span>
+        <span>PHYGITAL PARTY EDITION</span>
+      </div>
+      <h1 class="font-serifDisplay text-2xl sm:text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-gold-light via-gold to-gold-light tracking-wide"
+          data-i18n="gameTitle">
+        真心話大冒險・輪盤版
+      </h1>
+      <p class="text-xs text-slate-300/80 mt-1" data-i18n="gameSubtitle">
+        輕觸轉動命運輪盤，解鎖派對秘密與極限挑戰
+      </p>
+    </div>
+
+    <!-- ==================== 畫面一：開局設定精靈 ==================== -->
+    <section id="setupScreen" class="space-y-4">
+
+      <!-- 步驟 1：選擇玩家人數 (2 - 12 人) -->
+      <div class="glass-gold-card rounded-2xl p-4 sm:p-5">
+        <div class="flex items-center justify-between mb-3">
+          <div class="flex items-center gap-2">
+            <span class="w-6 h-6 rounded-full bg-gold/20 border border-gold text-gold text-xs font-bold flex items-center justify-center">1</span>
+            <h2 class="font-bold text-gold-light text-sm sm:text-base" data-i18n="step1Title">選擇玩家人數</h2>
+          </div>
+          <span class="text-xs text-slate-400" data-i18n="playerRange">2 – 12 人</span>
+        </div>
+
+        <div class="flex items-center justify-center gap-5 my-2">
+          <button onclick="changePlayerCount(-1)"
+                  class="w-11 h-11 rounded-full border border-gold/50 bg-deepsea text-gold text-xl font-bold flex items-center justify-center hover:bg-gold/20 active:scale-95 transition">
+            −
+          </button>
+          <div class="text-center min-w-[84px]">
+            <span id="playerCountDisplay" class="font-serifDisplay text-4xl font-extrabold text-gold">4</span>
+            <span class="block text-[11px] text-slate-400 mt-0.5" data-i18n="playersUnit">位玩家</span>
+          </div>
+          <button onclick="changePlayerCount(1)"
+                  class="w-11 h-11 rounded-full border border-gold/50 bg-deepsea text-gold text-xl font-bold flex items-center justify-center hover:bg-gold/20 active:scale-95 transition">
+            +
+          </button>
+        </div>
+
+        <!-- 快捷人數按鈕 -->
+        <div class="grid grid-cols-6 gap-1.5 mt-3">
+          <button onclick="setPlayerCount(2)" class="count-pill py-1.5 rounded-lg text-xs border border-gold/25 bg-deepsea/60 text-slate-300 hover:border-gold">2</button>
+          <button onclick="setPlayerCount(4)" class="count-pill py-1.5 rounded-lg text-xs border border-gold/25 bg-deepsea/60 text-slate-300 hover:border-gold">4</button>
+          <button onclick="setPlayerCount(6)" class="count-pill py-1.5 rounded-lg text-xs border border-gold/25 bg-deepsea/60 text-slate-300 hover:border-gold">6</button>
+          <button onclick="setPlayerCount(8)" class="count-pill py-1.5 rounded-lg text-xs border border-gold/25 bg-deepsea/60 text-slate-300 hover:border-gold">8</button>
+          <button onclick="setPlayerCount(10)" class="count-pill py-1.5 rounded-lg text-xs border border-gold/25 bg-deepsea/60 text-slate-300 hover:border-gold">10</button>
+          <button onclick="setPlayerCount(12)" class="count-pill py-1.5 rounded-lg text-xs border border-gold/25 bg-deepsea/60 text-slate-300 hover:border-gold">12</button>
+        </div>
+      </div>
+
+      <!-- 步驟 2：輸入玩家姓名 / 自動生成編號 -->
+      <div class="glass-gold-card rounded-2xl p-4 sm:p-5">
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <div class="flex items-center gap-2">
+            <span class="w-6 h-6 rounded-full bg-gold/20 border border-gold text-gold text-xs font-bold flex items-center justify-center">2</span>
+            <h2 class="font-bold text-gold-light text-sm sm:text-base" data-i18n="step2Title">玩家名單</h2>
+          </div>
+          <button onclick="autoGenerateNames()"
+                  class="inline-flex items-center gap-1 text-xs px-3 py-1.5 rounded-full border border-gold/50 bg-gold/15 text-gold-light hover:bg-gold/25 active:scale-95 transition">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99"/>
+            </svg>
+            <span data-i18n="autoGenBtn">自動生成編號</span>
+          </button>
+        </div>
+
+        <div id="playerInputsContainer" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 max-h-60 overflow-y-auto pr-1">
+          <!-- 動態產生玩家輸入框 -->
+        </div>
+      </div>
+
+      <!-- 步驟 3：選擇遊戲模式（僅顯示英文：Relax / Chill / Drunk，不顯示中文解釋） -->
+      <div class="glass-gold-card rounded-2xl p-4 sm:p-5">
+        <div class="flex items-center justify-between mb-3">
+          <div class="flex items-center gap-2">
+            <span class="w-6 h-6 rounded-full bg-gold/20 border border-gold text-gold text-xs font-bold flex items-center justify-center">3</span>
+            <h2 class="font-bold text-gold-light text-sm sm:text-base" data-i18n="step3Title">選擇模式</h2>
+          </div>
+          <span class="text-[11px] font-mono text-gold/80">1,000 PROMPTS / MODE</span>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2.5">
+          <button onclick="selectMode('Relax')" id="mode-Relax"
+                  class="mode-btn py-3.5 px-2 rounded-xl border-2 border-gold bg-gold/20 text-gold-light font-serifDisplay font-bold text-base sm:text-lg tracking-wider shadow-gold-glow transition">
+            Relax
+          </button>
+          <button onclick="selectMode('Chill')" id="mode-Chill"
+                  class="mode-btn py-3.5 px-2 rounded-xl border border-gold/30 bg-deepsea/70 text-slate-300 font-serifDisplay font-bold text-base sm:text-lg tracking-wider hover:border-gold/70 transition">
+            Chill
+          </button>
+          <button onclick="selectMode('Drunk')" id="mode-Drunk"
+                  class="mode-btn py-3.5 px-2 rounded-xl border border-gold/30 bg-deepsea/70 text-slate-300 font-serifDisplay font-bold text-base sm:text-lg tracking-wider hover:border-gold/70 transition">
+            Drunk
+          </button>
+        </div>
+      </div>
+
+      <!-- 開始遊戲按鈕 -->
+      <button onclick="startGame()" class="btn-champagne w-full py-4 rounded-2xl text-base sm:text-lg tracking-wider shadow-gold-strong flex items-center justify-center gap-2">
+        <span data-i18n="startBtn">進入輪盤對決</span>
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/>
+        </svg>
+      </button>
+    </section>
+
+    <!-- ==================== 畫面二：輪盤與挑戰主畫面 ==================== -->
+    <section id="gameScreen" class="hidden flex-1 flex flex-col justify-between space-y-4">
+
+      <!-- 頂部狀態列：當前模式 + 重新設定按鈕 -->
+      <div class="flex items-center justify-between glass-gold-card rounded-xl px-3.5 py-2">
+        <div class="flex items-center gap-2">
+          <span class="text-xs text-slate-400" data-i18n="currentModeLabel">MODE:</span>
+          <span id="activeModeBadge" class="font-serifDisplay font-bold text-sm text-gold tracking-wider px-2.5 py-0.5 rounded-full bg-gold/15 border border-gold/40">
+            Relax
+          </span>
+        </div>
+        <button onclick="backToSetup()" class="text-xs text-gold-light/80 hover:text-gold underline underline-offset-4" data-i18n="editPlayersBtn">
+          修改名單 / 模式
+        </button>
+      </div>
+
+      <!-- 輪盤區塊（未抽中玩家或等待轉動時顯示） -->
+      <div id="wheelSection" class="glass-gold-card rounded-3xl p-4 sm:p-6 flex flex-col items-center justify-center relative">
+        <p id="wheelHintText" class="text-xs sm:text-sm text-gold-light/90 mb-3 tracking-wide text-center" data-i18n="spinPrompt">
+          點擊下方按鈕轉動命運輪盤
+        </p>
+
+        <!-- 輪盤外框與指針 -->
+        <div class="relative w-64 h-64 sm:w-72 sm:h-72 flex items-center justify-center my-1">
+          <!-- 頂部黃金指針 -->
+          <div class="absolute -top-3 z-20 drop-shadow-[0_4px_8px_rgba(0,0,0,0.8)]">
+            <svg width="32" height="36" viewBox="0 0 32 36" fill="none">
+              <path d="M16 36L2 6C0.8 3.2 2.8 0 5.8 0H26.2C29.2 0 31.2 3.2 30 6L16 36Z" fill="url(#pointerGrad)"/>
+              <circle cx="16" cy="8" r="3.5" fill="#040D1A"/>
+              <defs>
+                <linearGradient id="pointerGrad" x1="16" y1="0" x2="16" y2="36" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#FFF3C4"/>
+                  <stop offset="0.5" stop-color="#D4AF37"/>
+                  <stop offset="1" stop-color="#8C6711"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+
+          <!-- 轉盤 Canvas -->
+          <div class="w-full h-full rounded-full p-1.5 bg-gradient-to-b from-gold-light via-gold to-gold-dark shadow-gold-strong">
+            <canvas id="rouletteCanvas" width="320" height="320" class="w-full h-full rounded-full block bg-abyss"></canvas>
+          </div>
+
+          <!-- 輪盤中心圓鈕 -->
+          <button onclick="spinWheel()" id="centerSpinBtn"
+                  class="absolute w-16 h-16 rounded-full bg-gradient-to-br from-gold-light via-gold to-gold-dark border-2 border-abyss text-abyss font-serifDisplay font-extrabold text-xs tracking-wider shadow-lg flex items-center justify-center active:scale-90 transition z-10">
+            SPIN
+          </button>
+        </div>
+
+        <!-- 主轉動按鈕 -->
+        <button onclick="spinWheel()" id="spinBtn" class="btn-champagne w-full mt-5 py-3.5 rounded-xl text-base tracking-widest">
+          <span data-i18n="spinBtnText">轉動輪盤</span>
+        </button>
+      </div>
+
+      <!-- 挑戰回合區塊（抽中玩家後展開） -->
+      <div id="turnSection" class="hidden space-y-3.5 flip-reveal">
+
+        <!-- 被選中玩家橫幅 -->
+        <div class="glass-gold-card rounded-2xl p-4 text-center border-gold/60 shadow-gold-glow">
+          <span class="text-[11px] uppercase tracking-[0.2em] text-gold/80 block mb-1" data-i18n="selectedPlayerLabel">
+            TARGET PLAYER
+          </span>
+          <div id="selectedPlayerName" class="font-serifDisplay text-2xl sm:text-3xl font-extrabold text-gold-light">
+            Player 01
+          </div>
+        </div>
+
+        <!-- 步驟 A：選擇真心話或大冒險（每回合限選一次） -->
+        <div id="choiceBox" class="glass-gold-card rounded-2xl p-5 text-center space-y-4">
+          <p class="text-sm text-slate-200" data-i18n="choosePrompt">
+            請選擇你的命運（本回合僅限抽取一次題目）：
+          </p>
+          <div class="grid grid-cols-2 gap-3">
+            <button onclick="drawChallenge('truth')"
+                    class="py-5 px-3 rounded-2xl border-2 border-sky-400/60 bg-gradient-to-b from-sky-900/60 to-deepsea hover:border-sky-300 active:scale-95 transition flex flex-col items-center gap-1.5 shadow-lg">
+              <span class="text-2xl">🔮</span>
+              <span class="font-bold text-lg text-sky-200" data-i18n="truthBtn">真心話</span>
+              <span class="text-[10px] tracking-widest text-sky-300/70 font-mono">TRUTH</span>
+            </button>
+
+            <button onclick="drawChallenge('dare')"
+                    class="py-5 px-3 rounded-2xl border-2 border-amber-400/70 bg-gradient-to-b from-amber-900/50 to-deepsea hover:border-amber-300 active:scale-95 transition flex flex-col items-center gap-1.5 shadow-lg">
+              <span class="text-2xl">🔥</span>
+              <span class="font-bold text-lg text-gold-light" data-i18n="dareBtn">大冒險</span>
+              <span class="text-[10px] tracking-widest text-gold/70 font-mono">DARE</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 步驟 B：題目卡片 + 10秒倒數 + 換一題 / 懲罰按鈕 -->
+        <div id="promptCardBox" class="hidden glass-gold-card rounded-2xl p-5 space-y-4 flip-reveal">
+          <!-- 題目類型與編號 -->
+          <div class="flex items-center justify-between border-b border-gold/20 pb-2.5">
+            <span id="challengeTypeBadge" class="px-3 py-1 rounded-full text-xs font-bold tracking-wider bg-gold/20 text-gold-light border border-gold/40">
+              真心話 TRUTH
+            </span>
+            <span id="promptIndexBadge" class="text-xs font-mono text-slate-400">#001 / 500</span>
+          </div>
+
+          <!-- 題目內容 -->
+          <div class="min-h-[110px] flex items-center justify-center text-center px-2 py-3">
+            <p id="challengeText" class="text-lg sm:text-xl font-bold leading-relaxed text-white">
+              題目載入中...
+            </p>
+          </div>
+
+          <!-- 10秒倒數計時器 -->
+          <div class="bg-abyss/80 rounded-xl p-3 border border-gold/25">
+            <div class="flex items-center justify-between text-xs mb-1.5">
+              <span class="text-slate-300 flex items-center gap-1.5">
+                <svg class="w-4 h-4 text-gold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                </svg>
+                <span data-i18n="timerLabel">10秒限時倒數</span>
+              </span>
+              <span id="timerNumber" class="font-mono font-bold text-base text-gold">10.0s</span>
+            </div>
+            <!-- 進度條 -->
+            <div class="w-full h-2.5 bg-deepsea rounded-full overflow-hidden">
+              <div id="timerBar" class="h-full bg-gradient-to-r from-gold-light via-gold to-amber-500 transition-all duration-100" style="width: 100%"></div>
+            </div>
+            <div class="mt-2 flex justify-end">
+              <button onclick="restartTenSecondTimer()" class="text-[11px] text-gold-light/80 hover:text-gold underline" data-i18n="restartTimerBtn">
+                重新計時 10s
+              </button>
+            </div>
+          </div>
+
+          <!-- 懲罰結果展示區（點擊唔敢答後出現） -->
+          <div id="penaltyResultBox" class="hidden rounded-xl p-4 bg-gradient-to-r from-rose-950/90 via-red-900/80 to-rose-950/90 border border-rose-400/60 text-center space-y-1 flip-reveal">
+            <span id="penaltyCategoryLabel" class="inline-block text-[11px] font-bold tracking-widest uppercase px-2.5 py-0.5 rounded-full bg-rose-500/30 text-rose-200">
+              PENALTY
+            </span>
+            <p id="penaltyText" class="text-base sm:text-lg font-extrabold text-white pt-1">
+              罰飲 2 杯！
+            </p>
+          </div>
+
+          <!-- 底部操作按鈕：換一題（限1次）、唔敢答懲罰 & 下一輪 -->
+          <div class="action-buttons space-y-2.5 pt-1">
+            <button id="btn-reroll" onclick="rerollQuestion()"
+                    class="w-full py-3 px-4 rounded-xl border border-gold/65 bg-gold/10 hover:bg-gold/20 text-gold-light font-bold text-xs sm:text-sm tracking-wide active:scale-95 transition flex items-center justify-center gap-2">
+              🔄 唔啱心水？換一題（限 1 次）
+            </button>
+
+            <button onclick="triggerPenalty()" id="chickenOutBtn"
+                    class="w-full py-3.5 px-4 rounded-xl border border-rose-400/60 bg-rose-950/60 hover:bg-rose-900/70 text-rose-200 font-bold text-xs sm:text-sm tracking-wide active:scale-95 transition flex items-center justify-center gap-2">
+              <span>🍻</span>
+              <span data-i18n="chickenOutBtn">唔敢答？一鍵抽取飲酒／搞怪懲罰</span>
+            </button>
+
+            <button onclick="nextTurn()" class="btn-champagne w-full py-3.5 rounded-xl text-sm sm:text-base tracking-wider">
+              <span data-i18n="nextTurnBtn">完成挑戰 • 下一輪轉盤</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- 頁尾品牌版權 -->
+  <footer class="relative z-10 text-center py-3 px-4 border-t border-gold/15 text-[11px] text-slate-400/80">
+    <p>© 2026 AQUA BARK 海櫞 • <a href="https://www.aqua-bark.com" target="_blank" class="text-gold-light hover:underline">www.aqua-bark.com</a></p>
+  </footer>
+
+  <!-- ==================== 核心邏輯與三語 3,000 題庫引擎 ==================== -->
+  <script>
+    // 1. 路徑顯示處理（支援 /aquaparty01 或本機直接打開）
+    (function initRouteDisplay() {
+      const path = window.location.pathname;
+      const badge = document.getElementById('routeBadge');
+      if (path && path.includes('aquaparty01')) {
+        badge.textContent = path;
+      } else {
+        badge.textContent = '/aquaparty01';
+      }
+    })();
+
+    // 2. 全域狀態管理
+    const state = {
+      lang: 'tc', // 'tc' | 'sc' | 'en'
+      soundEnabled: true,
+      playerCount: 4,
+      players: [],
+      mode: 'Relax', // 'Relax' | 'Chill' | 'Drunk'
+      currentRotation: 0,
+      isSpinning: false,
+      selectedPlayerIndex: null,
+      hasRolledThisTurn: false,
+      hasRerolledThisTurn: false,
+      currentPromptType: null,
+      timerInterval: null,
+      timeLeft: 10.0,
+      usedPrompts: {
+        Relax: { truth: new Set(), dare: new Set() },
+        Chill: { truth: new Set(), dare: new Set() },
+        Drunk: { truth: new Set(), dare: new Set() }
+      }
+    };
+
+    // 3. 多語言 UI 字典 (繁體 / 簡體 / English)
+    const i18n = {
+      tc: {
+        backHome: '官網',
+        gameTitle: '真心話大冒險・輪盤版',
+        gameSubtitle: '輕觸轉動命運輪盤，解鎖派對秘密與極限挑戰',
+        step1Title: '選擇玩家人數',
+        playerRange: '2 – 12 人',
+        playersUnit: '位玩家',
+        step2Title: '玩家名單',
+        autoGenBtn: '自動生成編號',
+        playerPlaceholder: '玩家',
+        step3Title: '選擇模式',
+        startBtn: '進入輪盤對決',
+        currentModeLabel: '模式：',
+        editPlayersBtn: '修改名單 / 模式',
+        spinPrompt: '點擊下方按鈕轉動命運輪盤',
+        spinBtnText: '轉動輪盤',
+        spinningText: '命運轉動中...',
+        selectedPlayerLabel: '本輪天選玩家',
+        choosePrompt: '請選擇你的命運（每回合僅限抽取一次題目）：',
+        truthBtn: '真心話',
+        dareBtn: '大冒險',
+        truthBadge: '真心話 TRUTH',
+        dareBadge: '大冒險 DARE',
+        timerLabel: '10秒限時倒數',
+        restartTimerBtn: '重新計時 10s',
+        timeUpText: '時間到！',
+        btnReroll: '🔄 唔啱心水？換一題（限 1 次）',
+        btnRerolled: '已使用本回合換題機會',
+        chickenOutBtn: '唔敢答？一鍵抽取飲酒／搞怪懲罰',
+        nextTurnBtn: '完成挑戰 • 下一輪轉盤',
+        drinkCat: '飲酒懲罰 DRINK',
+        sillyCat: '尺度行動懲罰 DARE PENALTY',
+        drinkMsg: (cups) => `認輸受罰！請即刻飲 ${cups} 杯！`,
+        minPlayerAlert: '最少需要 2 位玩家'
+      },
+      sc: {
+        backHome: '官网',
+        gameTitle: '真心话大冒险・轮盘版',
+        gameSubtitle: '轻触转动命运轮盘，解锁派对秘密与极限挑战',
+        step1Title: '选择玩家人数',
+        playerRange: '2 – 12 人',
+        playersUnit: '位玩家',
+        step2Title: '玩家名单',
+        autoGenBtn: '自动生成编号',
+        playerPlaceholder: '玩家',
+        step3Title: '选择模式',
+        startBtn: '进入轮盘对决',
+        currentModeLabel: '模式：',
+        editPlayersBtn: '修改名单 / 模式',
+        spinPrompt: '点击下方按钮转动命运轮盘',
+        spinBtnText: '转动轮盘',
+        spinningText: '命运转动中...',
+        selectedPlayerLabel: '本轮天选玩家',
+        choosePrompt: '请选择你的命运（每回合仅限抽取一次题目）：',
+        truthBtn: '真心话',
+        dareBtn: '大冒险',
+        truthBadge: '真心话 TRUTH',
+        dareBadge: '大冒险 DARE',
+        timerLabel: '10秒限时倒数',
+        restartTimerBtn: '重新计时 10s',
+        timeUpText: '时间到！',
+        btnReroll: '🔄 不合心意？换一题（限 1 次）',
+        btnRerolled: '已使用本回合换题机会',
+        chickenOutBtn: '不敢答？一键抽取饮酒／搞怪惩罚',
+        nextTurnBtn: '完成挑战 • 下一轮轮盘',
+        drinkCat: '饮酒惩罚 DRINK',
+        sillyCat: '尺度行动惩罚 DARE PENALTY',
+        drinkMsg: (cups) => `认输受罚！请立刻喝 ${cups} 杯！`,
+        minPlayerAlert: '最少需要 2 位玩家'
+      },
+      en: {
+        backHome: 'Official Site',
+        gameTitle: 'Truth or Dare Roulette',
+        gameSubtitle: 'Spin the golden wheel to unlock secrets & wild dares',
+        step1Title: 'Number of Players',
+        playerRange: '2 – 12 Players',
+        playersUnit: 'Players',
+        step2Title: 'Player Roster',
+        autoGenBtn: 'Auto-Generate IDs',
+        playerPlaceholder: 'Player',
+        step3Title: 'Select Mode',
+        startBtn: 'Enter Roulette Arena',
+        currentModeLabel: 'MODE:',
+        editPlayersBtn: 'Edit Players / Mode',
+        spinPrompt: 'Tap below to spin the wheel of fate',
+        spinBtnText: 'SPIN WHEEL',
+        spinningText: 'Spinning...',
+        selectedPlayerLabel: 'CHOSEN PLAYER',
+        choosePrompt: 'Choose your fate (1 prompt draw per turn):',
+        truthBtn: 'TRUTH',
+        dareBtn: 'DARE',
+        truthBadge: 'TRUTH',
+        dareBadge: 'DARE',
+        timerLabel: '10s Countdown Timer',
+        restartTimerBtn: 'Restart 10s',
+        timeUpText: 'TIME UP!',
+        btnReroll: '🔄 Reroll Question (1 Left)',
+        btnRerolled: 'Reroll Used This Turn',
+        chickenOutBtn: 'Chicken Out? Draw Drink / Silly Penalty',
+        nextTurnBtn: 'Done • Next Spin',
+        drinkCat: 'DRINKING PENALTY',
+        sillyCat: 'MODE DARE PENALTY',
+        drinkMsg: (cups) => `Penalty! Drink ${cups} ${cups > 1 ? 'Cups' : 'Cup'} right now!`,
+        minPlayerAlert: 'Minimum 2 players required'
+      }
+    };
+
+    // 4. Web Audio API 合成音效（零外部音檔依賴，NFC秒開即響）
+    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    function playTone(freq, type = 'sine', duration = 0.08, vol = 0.15) {
+      if (!state.soundEnabled) return;
+      try {
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + duration);
+      } catch (e) {}
+    }
+
+    function playWinChime() {
+      playTone(523.25, 'triangle', 0.15, 0.2);
+      setTimeout(() => playTone(659.25, 'triangle', 0.15, 0.2), 90);
+      setTimeout(() => playTone(783.99, 'triangle', 0.25, 0.22), 180);
+      setTimeout(() => playTone(1046.5, 'sine', 0.4, 0.25), 270);
+    }
+
+    function playBuzzer() {
+      playTone(160, 'sawtooth', 0.35, 0.22);
+      setTimeout(() => playTone(130, 'sawtooth', 0.45, 0.22), 180);
+    }
+
+    function toggleSound() {
+      state.soundEnabled = !state.soundEnabled;
+      document.getElementById('iconSoundOn').classList.toggle('hidden', !state.soundEnabled);
+      document.getElementById('iconSoundOff').classList.toggle('hidden', state.soundEnabled);
+      if (state.soundEnabled) playTone(660, 'sine', 0.1, 0.15);
+    }
+
+    // 5. 語言切換與按鈕同步邏輯
+    function updateRerollButtonUI() {
+      const t = i18n[state.lang];
+      const rerollBtn = document.getElementById('btn-reroll');
+      if (!rerollBtn) return;
+      rerollBtn.disabled = state.hasRerolledThisTurn;
+      rerollBtn.innerText = state.hasRerolledThisTurn ? t.btnRerolled : t.btnReroll;
+      rerollBtn.style.opacity = state.hasRerolledThisTurn ? '0.45' : '1';
+    }
+
+    function setLanguage(lang) {
+      state.lang = lang;
+      ['tc', 'sc', 'en'].forEach(code => {
+        const btn = document.getElementById(`lang-${code}`);
+        if (code === lang) {
+          btn.classList.add('bg-gold', 'text-abyss', 'font-bold');
+          btn.classList.remove('text-slate-300');
+        } else {
+          btn.classList.remove('bg-gold', 'text-abyss', 'font-bold');
+          btn.classList.add('text-slate-300');
+        }
+      });
+
+      const dict = i18n[lang];
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.textContent = dict[key];
+      });
+
+      updateRerollButtonUI();
+
+      // 更新預設編號玩家名稱（若玩家未自訂特別名字）
+      renderPlayerInputs(true);
+      if (!document.getElementById('gameScreen').classList.contains('hidden')) {
+        syncPlayersFromInputs();
+        drawWheel();
+      }
+    }
+
+    // 6. 人數與玩家名單管理
+    function changePlayerCount(delta) {
+      setPlayerCount(state.playerCount + delta);
+    }
+
+    function setPlayerCount(num) {
+      const clamped = Math.max(2, Math.min(12, num));
+      state.playerCount = clamped;
+      document.getElementById('playerCountDisplay').textContent = clamped;
+      playTone(520, 'sine', 0.05, 0.1);
+
+      document.querySelectorAll('.count-pill').forEach(pill => {
+        if (parseInt(pill.textContent) === clamped) {
+          pill.classList.add('border-gold', 'bg-gold/25', 'text-gold-light', 'font-bold');
+        } else {
+          pill.classList.remove('border-gold', 'bg-gold/25', 'text-gold-light', 'font-bold');
+        }
+      });
+
+      renderPlayerInputs(false);
+    }
+
+    function getDefaultPlayerName(index) {
+      const numStr = String(index + 1).padStart(2, '0');
+      const prefix = i18n[state.lang].playerPlaceholder;
+      return `${prefix} ${numStr}`;
+    }
+
+    function renderPlayerInputs(updateAutoNamesOnly = false) {
+      const container = document.getElementById('playerInputsContainer');
+      const existingInputs = Array.from(container.querySelectorAll('input'));
+      const oldValues = existingInputs.map(inp => inp.value);
+
+      container.innerHTML = '';
+      for (let i = 0; i < state.playerCount; i++) {
+        const div = document.createElement('div');
+        div.className = 'relative flex items-center';
+
+        const badge = document.createElement('span');
+        badge.className = 'absolute left-3 text-[11px] font-mono text-gold/75 pointer-events-none';
+        badge.textContent = `#${String(i + 1).padStart(2, '0')}`;
+
+        const input = document.createElement('input');
+        input.type = 'text';
+        input.maxLength = 16;
+        input.className = 'w-full pl-10 pr-3 py-2 rounded-xl bg-abyss/80 border border-gold/30 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-gold transition';
+
+        const prevVal = oldValues[i];
+        const isAutoPattern = !prevVal || /^(玩家|Player)\s*\d{2}$/.test(prevVal.trim());
+        if (updateAutoNamesOnly) {
+          input.value = isAutoPattern ? getDefaultPlayerName(i) : prevVal;
+        } else {
+          input.value = prevVal ? prevVal : getDefaultPlayerName(i);
+        }
+
+        div.appendChild(badge);
+        div.appendChild(input);
+        container.appendChild(div);
+      }
+    }
+
+    function autoGenerateNames() {
+      playTone(680, 'triangle', 0.08, 0.14);
+      const container = document.getElementById('playerInputsContainer');
+      const inputs = container.querySelectorAll('input');
+      inputs.forEach((inp, idx) => {
+        inp.value = getDefaultPlayerName(idx);
+      });
+    }
+
+    function syncPlayersFromInputs() {
+      const inputs = document.querySelectorAll('#playerInputsContainer input');
+      state.players = Array.from(inputs).map((inp, idx) => {
+        const val = inp.value.trim();
+        return val || getDefaultPlayerName(idx);
+      });
+    }
+
+    // 7. 遊戲模式選擇 (Relax / Chill / Drunk)
+    function selectMode(modeName) {
+      state.mode = modeName;
+      playTone(600, 'sine', 0.07, 0.12);
+      ['Relax', 'Chill', 'Drunk'].forEach(m => {
+        const btn = document.getElementById(`mode-${m}`);
+        if (m === modeName) {
+          btn.className = 'mode-btn py-3.5 px-2 rounded-xl border-2 border-gold bg-gold/20 text-gold-light font-serifDisplay font-bold text-base sm:text-lg tracking-wider shadow-gold-glow transition';
+        } else {
+          btn.className = 'mode-btn py-3.5 px-2 rounded-xl border border-gold/30 bg-deepsea/70 text-slate-300 font-serifDisplay font-bold text-base sm:text-lg tracking-wider hover:border-gold/70 transition';
+        }
+      });
+    }
+
+    // 8. 進入遊戲與返回設定
+    function startGame() {
+      syncPlayersFromInputs();
+      if (state.players.length < 2) return;
+      playWinChime();
+
+      document.getElementById('activeModeBadge').textContent = state.mode;
+      document.getElementById('setupScreen').classList.add('hidden');
+      document.getElementById('gameScreen').classList.remove('hidden');
+
+      resetTurnUI();
+      drawWheel();
+    }
+
+    function backToSetup() {
+      stopTimer();
+      document.getElementById('gameScreen').classList.add('hidden');
+      document.getElementById('setupScreen').classList.remove('hidden');
+    }
+
+    // 9. HTML5 Canvas 命運輪盤繪製與旋轉物理
+    function drawWheel() {
+      const canvas = document.getElementById('rouletteCanvas');
+      const ctx = canvas.getContext('2d');
+      const cx = canvas.width / 2;
+      const cy = canvas.height / 2;
+      const radius = cx - 4;
+      const count = state.players.length;
+      const arc = (2 * Math.PI) / count;
+
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      const segmentColors = [
+        '#0A2240',
+        '#11335E',
+        '#07182E',
+        '#163E70'
+      ];
+
+      for (let i = 0; i < count; i++) {
+        const startAngle = state.currentRotation + i * arc - Math.PI / 2;
+        const endAngle = startAngle + arc;
+
+        // 扇形底色
+        ctx.beginPath();
+        ctx.moveTo(cx, cy);
+        ctx.arc(cx, cy, radius, startAngle, endAngle);
+        ctx.closePath();
+        ctx.fillStyle = segmentColors[i % segmentColors.length];
+        ctx.fill();
+
+        // 金色分隔線
+        ctx.lineWidth = 1.5;
+        ctx.strokeStyle = 'rgba(212, 175, 55, 0.65)';
+        ctx.stroke();
+
+        // 玩家名字文字
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(startAngle + arc / 2);
+        ctx.textAlign = 'right';
+        ctx.fillStyle = i % 2 === 0 ? '#F7E7B4' : '#FFFFFF';
+        ctx.font = count > 8 ? 'bold 12px "Inter", "Noto Sans TC", sans-serif' : 'bold 14px "Inter", "Noto Sans TC", sans-serif';
+        const label = state.players[i].length > 9 ? state.players[i].slice(0, 8) + '…' : state.players[i];
+        ctx.fillText(label, radius - 18, 5);
+        ctx.restore();
+      }
+    }
+
+    function spinWheel() {
+      if (state.isSpinning) return;
+      state.isSpinning = true;
+      state.hasRolledThisTurn = false;
+      state.hasRerolledThisTurn = false;
+      state.currentPromptType = null;
+
+      const spinBtn = document.getElementById('spinBtn');
+      spinBtn.disabled = true;
+      spinBtn.querySelector('span').textContent = i18n[state.lang].spinningText;
+
+      const totalSpinAngle = (Math.PI * 2) * (6 + Math.random() * 5) + Math.random() * Math.PI * 2;
+      const startRotation = state.currentRotation;
+      const duration = 3600;
+      const startTime = performance.now();
+      let lastTickSegment = -1;
+
+      function animate(now) {
+        const elapsed = now - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        // Cubic ease-out 減速曲線
+        const easeOut = 1 - Math.pow(1 - progress, 3);
+        state.currentRotation = startRotation + totalSpinAngle * easeOut;
+
+        // 計算指針經過扇形發出滴答音效
+        const count = state.players.length;
+        const arc = (2 * Math.PI) / count;
+        const normalizedAngle = ((2 * Math.PI) - (state.currentRotation % (2 * Math.PI))) % (2 * Math.PI);
+        const currentSeg = Math.floor(normalizedAngle / arc) % count;
+        if (currentSeg !== lastTickSegment) {
+          playTone(750 + (currentSeg % 3) * 60, 'triangle', 0.03, 0.12);
+          lastTickSegment = currentSeg;
+        }
+
+        drawWheel();
+
+        if (progress < 1) {
+          requestAnimationFrame(animate);
+        } else {
+          state.isSpinning = false;
+          spinBtn.disabled = false;
+          spinBtn.querySelector('span').textContent = i18n[state.lang].spinBtnText;
+
+          // 精準計算最終指針對應玩家
+          const finalNorm = ((2 * Math.PI) - (state.currentRotation % (2 * Math.PI))) % (2 * Math.PI);
+          const winnerIndex = Math.floor(finalNorm / arc) % count;
+          state.selectedPlayerIndex = winnerIndex;
+
+          playWinChime();
+          if (navigator.vibrate) navigator.vibrate([80, 40, 120]);
+          openPlayerTurn(winnerIndex);
+        }
+      }
+
+      requestAnimationFrame(animate);
+    }
+
+    function openPlayerTurn(playerIdx) {
+      state.hasRolledThisTurn = false;
+      state.hasRerolledThisTurn = false;
+      state.currentPromptType = null;
+
+      document.getElementById('wheelSection').classList.add('hidden');
+      document.getElementById('turnSection').classList.remove('hidden');
+      document.getElementById('choiceBox').classList.remove('hidden');
+      document.getElementById('promptCardBox').classList.add('hidden');
+      document.getElementById('penaltyResultBox').classList.add('hidden');
+      document.getElementById('chickenOutBtn').disabled = false;
+      document.getElementById('chickenOutBtn').classList.remove('opacity-40');
+      updateRerollButtonUI();
+
+      document.getElementById('selectedPlayerName').textContent = state.players[playerIdx];
+    }
+
+    function resetTurnUI() {
+      stopTimer();
+      state.hasRolledThisTurn = false;
+      state.hasRerolledThisTurn = false;
+      state.currentPromptType = null;
+      document.getElementById('turnSection').classList.add('hidden');
+      document.getElementById('wheelSection').classList.remove('hidden');
+    }
+
+    // 10. 抽取題目 + 每回合限 1 次換題功能
+    function drawChallenge(type) {
+      if (state.hasRolledThisTurn) return;
+      state.hasRolledThisTurn = true;
+      state.hasRerolledThisTurn = false;
+      state.currentPromptType = type;
+
+      playTone(620, 'sine', 0.1, 0.18);
+      setTimeout(() => playTone(880, 'sine', 0.18, 0.2), 80);
+
+      document.getElementById('choiceBox').classList.add('hidden');
+      document.getElementById('promptCardBox').classList.remove('hidden');
+
+      renderCurrentQuestion();
+    }
+
+    function rerollQuestion() {
+      if (!state.hasRolledThisTurn || state.hasRerolledThisTurn || !state.currentPromptType) return;
+      state.hasRerolledThisTurn = true;
+      playTone(660, 'sine', 0.08, 0.16);
+      renderCurrentQuestion();
+    }
+
+    function renderCurrentQuestion() {
+      const type = state.currentPromptType;
+      const usedSet = state.usedPrompts[state.mode][type];
+      if (usedSet.size >= 500) usedSet.clear();
+
+      let idx;
+      do {
+        idx = Math.floor(Math.random() * 500);
+      } while (usedSet.has(idx));
+      usedSet.add(idx);
+
+      const promptText = getPromptFromBank(state.mode, type, idx, state.lang);
+
+      const badge = document.getElementById('challengeTypeBadge');
+      if (type === 'truth') {
+        badge.textContent = i18n[state.lang].truthBadge;
+        badge.className = 'px-3 py-1 rounded-full text-xs font-bold tracking-wider bg-sky-500/20 text-sky-200 border border-sky-400/50';
+      } else {
+        badge.textContent = i18n[state.lang].dareBadge;
+        badge.className = 'px-3 py-1 rounded-full text-xs font-bold tracking-wider bg-gold/20 text-gold-light border border-gold/50';
+      }
+
+      document.getElementById('promptIndexBadge').textContent = `#${String(idx + 1).padStart(3, '0')} / 500`;
+      document.getElementById('challengeText').textContent = promptText;
+      document.getElementById('penaltyResultBox').classList.add('hidden');
+      document.getElementById('chickenOutBtn').disabled = false;
+      document.getElementById('chickenOutBtn').classList.remove('opacity-40');
+
+      updateRerollButtonUI();
+      startTenSecondTimer();
+    }
+
+    // 11. 10秒倒數計時器
+    function startTenSecondTimer() {
+      stopTimer();
+      state.timeLeft = 10.0;
+      let lastWholeSec = 10;
+      updateTimerDisplay();
+
+      state.timerInterval = setInterval(() => {
+        state.timeLeft = Math.max(0, +(state.timeLeft - 0.1).toFixed(1));
+        const currentWhole = Math.ceil(state.timeLeft);
+        if (currentWhole < lastWholeSec && currentWhole > 0) {
+          playTone(currentWhole <= 3 ? 920 : 540, 'sine', 0.06, currentWhole <= 3 ? 0.2 : 0.1);
+          lastWholeSec = currentWhole;
+        }
+
+        updateTimerDisplay();
+
+        if (state.timeLeft <= 0) {
+          stopTimer();
+          playBuzzer();
+          if (navigator.vibrate) navigator.vibrate([200, 100, 200]);
+          document.getElementById('timerNumber').textContent = i18n[state.lang].timeUpText;
+        }
+      }, 100);
+    }
+
+    function restartTenSecondTimer() {
+      playTone(660, 'sine', 0.08, 0.14);
+      startTenSecondTimer();
+    }
+
+    function stopTimer() {
+      if (state.timerInterval) {
+        clearInterval(state.timerInterval);
+        state.timerInterval = null;
+      }
+    }
+
+    function updateTimerDisplay() {
+      const numEl = document.getElementById('timerNumber');
+      const barEl = document.getElementById('timerBar');
+      numEl.textContent = `${state.timeLeft.toFixed(1)}s`;
+      const pct = (state.timeLeft / 10.0) * 100;
+      barEl.style.width = `${pct}%`;
+
+      if (state.timeLeft <= 3.0) {
+        numEl.classList.add('text-rose-400');
+        numEl.classList.remove('text-gold');
+        barEl.className = 'h-full bg-gradient-to-r from-rose-500 to-red-600 transition-all duration-100';
+      } else {
+        numEl.classList.remove('text-rose-400');
+        numEl.classList.add('text-gold');
+        barEl.className = 'h-full bg-gradient-to-r from-gold-light via-gold to-amber-500 transition-all duration-100';
+      }
+    }
+
+    // ==========================================
+    // 12. 三大尺度專屬行動懲罰庫 (各 100 條，配合 50% 飲酒比例)
+    // ==========================================
+    const MODE_PUNISHMENTS = {
+      relax: {
+        tc: [
+          "用慢動作重演你今日起身刷牙嘅樣 10 秒", "學一隻動物叫聲直到全場有人估中為止", "用左手幫右手邊嘅人倒一杯飲品",
+          "擺出你自認為最型嘅雜誌封面 Pose 影一張相", "用新聞報道員語氣讀出你手機最近一條廣告短訊", "單腳企立同時講出 5 個香港地鐵站名",
+          "學一個卡通人物講一句經典對白", "閉眼原地轉 3 個圈再行直線返埋位", "用下巴夾住一隻紙杯或紙巾維持 10 秒",
+          "對住鏡頭做 3 個極度誇張嘅可愛表情連拍", "用英文口音講一句最地道嘅廣東話俗語", "模仿在場其中一位玩家平時嘅招牌動作",
+          "喺 10 秒內講出 5 種紅色嘅食物", "用歌劇唱腔唱出《生日快樂》第一句", "扮機械人行路去攞一張紙巾返嚟",
+          "用鼻尖喺空氣中寫出自己個英文名", "學貓叫三聲並伸懶腰", "講一個冷笑話，全場冇人笑就要再做多一個表情包",
+          "雙手舉高做投降姿勢維持到下一位玩家轉完輪盤", "用誇張電視購物主持語氣推銷枱面一支水",
+          "學大猩猩捶胸口 5 秒", "全程唔准露齒笑講完一句自我介紹", "用手指喺枱面彈一段空氣鋼琴並配音",
+          "模仿嬰兒喊聲 5 秒", "擺出超人準備起飛嘅姿勢定格 8 秒", "用極速語速讀出「紅鯉魚與綠鯉魚與驢」三次",
+          "學企鵝行路繞場半圈", "對住隔離位玩家做一個慢動作飛吻", "用武俠片大俠語氣抱拳講「後會有期」",
+          "扮樹懶用極慢速度飲一啖水", "講出 3 個你細個最驚嘅嘢", "用肩膀夾住手機講「喂，我而家好忙」",
+          "做 5 下標準深蹲並大聲數出嚟", "模仿空姐／空少做一次飛機安全帶示範", "用哭腔講「我真係好鍾意返工／返學」",
+          "單眼皮／鬥雞眼維持 5 秒畀大家睇", "用 Rap 嘅節奏講出你今晚食咗啲咩", "扮雕塑定格 10 秒，期間唔准眨眼",
+          "用外星人語言同隔離位傾計 8 秒", "學公雞啼叫聲叫醒全場", "用腳趾（隔住鞋）喺地下寫自己個姓氏",
+          "雙手合十用泰文口音講「薩瓦迪卡」並鞠躬", "扮魔術師變走一張紙巾（要自己圓場）", "用極度深情語氣對住一隻杯講「我唔會放開你」",
+          "做一個瑜珈樹式平衡動作維持 8 秒", "模仿打噴嚏但最後忍住嘅表情", "用港產片古惑仔語氣講「出嚟行，最緊要講信用」",
+          "喺 8 秒內數出在場所有人著緊咩顏色嘅鞋", "學海豹拍手 5 下", "用主持頒獎禮語氣多謝在場每一個人"
+        ],
+        sc: [
+          "用慢动作重演你今天起床刷牙的样子 10 秒", "学一种动物叫声直到全场有人猜中为止", "用左手帮右手边的人倒一杯饮品",
+          "摆出你自认为最帅的杂志封面 Pose 拍一张照", "用新闻播音员语气读出你手机最近一条广告短信", "单脚站立同时说出 5 个地铁站名",
+          "学一个卡通人物说一句经典台词", "闭眼原地转 3 个圈再走直线回座位", "用下巴夹住一只纸杯或纸巾维持 10 秒",
+          "对着镜头做 3 个极度夸张的可爱表情连拍", "用英文口音说一句最地道的方言", "模仿在场其中一位玩家平时的招牌动作",
+          "在 10 秒内说出 5 种红色的食物", "用歌剧唱腔唱出《生日快乐》第一句", "扮机器人走路去拿一张纸巾回来",
+          "用鼻尖在空气中写出自己的英文名", "学猫叫三声并伸懒腰", "讲一个冷笑话，全场没人笑就要再做一个表情包",
+          "双手举高做投降姿势维持到下一位玩家转完轮盘", "用夸张电视购物主持语气推销桌面一瓶水",
+          "学大猩猩捶胸口 5 秒", "全程不准露齿笑讲完一句自我介绍", "用手指在桌面弹一段空气钢琴并配音",
+          "模仿婴儿哭声 5 秒", "摆出超人准备起飞的姿势定格 8 秒", "用极速语速读出「红鲤鱼与绿鲤鱼与驴」三次",
+          "学企鹅走路绕场半圈", "对着旁边玩家做一个慢动作飞吻", "用武侠片大侠语气抱拳说「后会有期」",
+          "扮树懒用极慢速度喝一口水", "说出 3 个你小时候最怕的东西", "用肩膀夹住手机说「喂，我现在很忙」",
+          "做 5 下标准深蹲并大声数出来", "模仿空乘做一次飞机安全带示范", "用哭腔说「我真的好喜欢上班／上学」",
+          "斗鸡眼维持 5 秒给大家看", "用 Rap 的节奏说出你今晚吃了什么", "扮雕塑定格 10 秒，期间不准眨眼",
+          "用外星人语言和旁边的人聊天 8 秒", "学公鸡打鸣叫醒全场", "用脚隔着鞋在地上写出自己的姓氏",
+          "双手合十用泰语口音说「萨瓦迪卡」并鞠躬", "扮魔术师变走一张纸巾（要自己圆场）", "用极度深情语气对着一只杯子说「我不会放开你」",
+          "做一个瑜伽树式平衡动作维持 8 秒", "模仿打喷嚏但最后忍住的表情", "用经典电影语气说「出来混，最重要的是讲信用」",
+          "在 8 秒内说出在场所有人穿着什么颜色的鞋", "学海豹拍手 5 下", "用颁奖礼主持语气感谢在场每一个人"
+        ],
+        en: [
+          "Re-enact brushing your teeth this morning in slow motion for 10s", "Imitate an animal sound until someone guesses it right", "Pour a drink for the person on your right using only your left hand",
+          "Strike your best magazine cover pose for a group photo", "Read your latest promotional text message like a news anchor", "Stand on one leg and name 5 subway stations",
+          "Quote a famous cartoon character in their voice", "Spin around 3 times with eyes closed and walk straight back", "Hold a tissue or paper cup under your chin for 10 seconds",
+          "Take 3 exaggerated cute selfies with the group", "Say a local slang phrase with a heavy foreign accent", "Imitate the signature habit of another player here",
+          "Name 5 red foods within 10 seconds", "Sing the first line of Happy Birthday in an opera voice", "Walk like a robot to grab a napkin and return",
+          "Write your name in the air using only the tip of your nose", "Meow three times and stretch like a cat", "Tell a dad joke; if nobody laughs, do an ugly face",
+          "Keep both hands raised in surrender until the next spin", "Pitch a water bottle on the table like a TV infomercial host",
+          "Beat your chest like a gorilla for 5 seconds", "Introduce yourself without showing your teeth", "Play an intense air-piano solo on the table with sound effects",
+          "Imitate a crying baby for 5 seconds", "Freeze in a Superman flying pose for 8 seconds", "Say a tongue twister three times as fast as possible",
+          "Waddle like a penguin halfway around the table", "Blow a slow-motion kiss to the person next to you", "Bow like a martial arts master and say 'Farewell'",
+          "Drink a sip of water in ultra-slow motion like a sloth", "Name 3 things you were terrified of as a kid", "Hold your phone with your shoulder and say 'I'm very busy'",
+          "Do 5 squats while counting out loud dramatically", "Demonstrate airplane seatbelt instructions like a flight attendant", "Say 'I love Monday mornings' while pretending to sob",
+          "Hold a cross-eyed face for 5 seconds", "Rap what you ate for dinner tonight", "Freeze like a statue for 10 seconds without blinking",
+          "Have an 8-second conversation in alien gibberish", "Crow like a rooster to wake everyone up", "Write your last name on the floor using your foot",
+          "Bow with palms together and greet everyone warmly", "Perform a fake magic trick with a napkin", "Tell a cup passionately 'I will never let you go'",
+          "Hold a yoga tree pose for 8 seconds", "Act out trying desperately to hold in a sneeze", "Deliver a dramatic movie villain monologue for 8 seconds",
+          "Name the shoe color of everyone in the room in 8 seconds", "Clap like a seal 5 times", "Give an Oscar acceptance speech thanking everyone at the table"
+        ]
+      },
+      chill: {
+        tc: [
+          "與右手邊玩家深情對視 10 秒，邊個先笑就輸", "用氣音喺左手邊玩家耳邊講一句讚美說話", "與輪盤指定嘅下一位玩家十指緊扣 10 秒",
+          "幫隔離位玩家整理一下頭髮或衣領", "對住全場最吸引你嘅一位玩家單眼放電", "與隔離位玩家背靠背坐低並挽住手臂 10 秒",
+          "用手指輕輕幫右手邊玩家畫一個手掌心愛心", "講出左手邊玩家身上最令你心動嘅一個細節", "與隔離位玩家合拍一張「情侶視角」合照",
+          "餵隔離位玩家食一粒小食或飲一啖飲品", "用最溫柔聲線同右手邊玩家講「今晚好開心見到你」", "與隔離位玩家額頭貼額頭對望 5 秒",
+          "幫左手邊玩家按摩肩膀 10 秒", "揀一位玩家，用三個形容詞形容佢喺你心目中嘅魅力", "與右手邊玩家一齊用飲管飲同一杯飲品（或各自一枝）",
+          "輕輕搭住隔離位玩家嘅膊頭講一句情話", "讓左手邊玩家喺你手背上寫一個字，你閉眼估係咩字", "與隔離位玩家互相餵對方做一個比心手勢影相",
+          "用眼神向全場某一位玩家發出「今晚約唔約」嘅信號", "同右手邊玩家交換一件隨身飾物或手錶戴一輪",
+          "靠喺左手邊玩家膊頭上 8 秒", "講出你第一次見到右手邊玩家時嘅真實第一印象", "與隔離位玩家猜包剪揼，輸嗰個要讚贏嗰個三句",
+          "用手指輕觸隔離位玩家嘅鼻尖一下", "同右手邊玩家一齊做一個雙人愛心手勢並定格 5 秒", "喺手機備忘錄寫低你對在場某人嘅秘密好感並畀佢睇",
+          "幫隔離位玩家影一張你心目中最靚／最型嘅側顏相", "與左手邊玩家手掌貼手掌比大小並維持 8 秒", "用電影對白語氣向右手邊玩家「深情告白」5 秒",
+          "讓隔離位玩家幫你揀一個今晚最迷人嘅表情並影低", "同右手邊玩家咬住同一條百力滋／長條小食（或模擬動作）", "輕聲同左手邊玩家講出你最鍾意嘅約會地點",
+          "與隔離位玩家挽手行一個圈", "喺全場揀一位玩家，講出如果同佢單獨去旅行會去邊", "用極近距離同右手邊玩家講一句「你今日好好睇」",
+          "讓左手邊玩家幫你撥一撥瀏海或整理衣袖", "與隔離位玩家互相對望並同步講出「我好鍾意你」", "幫右手邊玩家倒飲品時全程保持眼神接觸",
+          "與隔離位玩家一齊戴同一對耳機聽一首歌 15 秒", "輕輕捏一下左手邊玩家嘅臉頰或手背", "講出在場邊位玩家嘅聲線最令你覺得性感／好聽",
+          "與右手邊玩家擺出「鐵達尼號」經典擁抱動作 5 秒", "讓隔離位玩家喺你手腕噴少少香水或塗護手霜", "對住左手邊玩家做一個「壁咚」動作（對牆或椅背）",
+          "與右手邊玩家並肩坐貼一齊直到下一輪結束", "用最磁性嘅聲線讀出隔離位玩家嘅名字三次", "揀一位玩家，同佢做一個專屬秘密握手暗號",
+          "與左手邊玩家面對面坐低，雙手搭住對方雙肩講一句鼓勵說話", "讓右手邊玩家睇你手機相簿最近一張自拍", "同全場宣布你今晚最想同邊位玩家單獨飲多杯"
+        ],
+        sc: [
+          "与右手边玩家深情对视 10 秒，谁先笑谁输", "用气音在左手边玩家耳边说一句赞美的话", "与下一位玩家十指紧扣 10 秒",
+          "帮旁边玩家整理一下头发或衣领", "对着全场最吸引你的一位玩家眨眼放电", "与旁边玩家背靠背坐下并挽住手臂 10 秒",
+          "用手指轻轻帮右手边玩家在手心画一个爱心", "说出左手边玩家身上最令你心动的一个细节", "与旁边玩家合拍一张「情侣视角」合照",
+          "喂旁边玩家吃一颗零食或喝一口饮品", "用最温柔声线对右手边玩家说「今晚好开心见到你」", "与旁边玩家额头贴额头对望 5 秒",
+          "帮左手边玩家按摩肩膀 10 秒", "选一位玩家，用三个词形容他在你心目中的魅力", "与右手边玩家一起做双人比心手势拍照",
+          "轻轻搭住旁边玩家的肩膀说一句情话", "让左手边玩家在你手背上写一个字，你闭眼猜是什么", "用眼神向在场某位玩家发出「今晚约不约」的信号",
+          "和右手边玩家交换一件随身饰物或手表戴一轮", "靠在左手边玩家肩膀上 8 秒", "说出你第一次见到右手边玩家时的真实第一印象",
+          "与旁边玩家猜拳，输的人要夸赢的人三句", "用手指轻触旁边玩家的鼻尖一下", "在手机备忘录写下你对在场某人的秘密好感并给他看",
+          "帮旁边玩家拍一张你心目中最美的侧颜照", "与左手边玩家手掌贴手掌比大小并维持 8 秒", "用电影台词语气向右手边玩家「深情告白」5 秒",
+          "让旁边玩家帮你选一个今晚最迷人的表情并拍下", "轻声对左手边玩家说出你最喜欢的约会地点", "与旁边玩家挽手走一圈",
+          "在全场选一位玩家，说出如果和他单独去旅行会去哪", "用极近距离对右手边玩家说一句「你今天很好看」", "让左手边玩家帮你整理衣袖或头发",
+          "与旁边玩家互相对望并同步说出「我好喜欢你」", "帮右手边玩家倒饮品时全程保持眼神接触", "与旁边玩家一起戴同一副耳机听歌 15 秒",
+          "轻轻捏一下左手边玩家的手背", "说出在场哪位玩家的声线最令你觉得好听", "与右手边玩家摆出「泰坦尼克号」经典姿势 5 秒",
+          "对左手边玩家做一个「壁咚」动作（对墙或椅背）", "与右手边玩家并肩坐贴一起直到下一轮结束", "用最有磁性的声线读出旁边玩家的名字三次",
+          "选一位玩家，和他做一个专属秘密握手暗号", "与左手边玩家面对面坐下，双手搭住对方双肩说一句暖心话", "让右手边玩家看你手机相册最近一张自拍",
+          "向全场宣布你今晚最想和哪位玩家单独多喝一杯", "用鼻尖轻碰一下旁边玩家的手背", "给右手边玩家发一条带有爱心表情的微信/信息",
+          "与左手边玩家互相给对方起一个专属亲密昵称", "闭眼让旁边玩家牵着你的手走五步"
+        ],
+        en: [
+          "Lock eyes with the player on your right for 10s; first to laugh loses", "Whisper a genuine compliment into the left player's ear", "Interlock fingers with the player on your right for 10 seconds",
+          "Fix the hair or collar of the person sitting next to you", "Give your most charming wink to the most attractive player here", "Sit back-to-back and link arms with your neighbor for 10 seconds",
+          "Trace a heart gently on the right player's palm", "Name one detail about the left player that you find attractive", "Take a cozy 'couple-style' selfie with the person next to you",
+          "Feed a snack or hold a drink for the player next to you", "Say 'I'm really glad you're here tonight' softly to your right", "Touch foreheads and gaze at your neighbor for 5 seconds",
+          "Give the player on your left a 10-second shoulder massage", "Describe another player's charm in three irresistible words", "Make a two-person heart pose with your neighbor for a photo",
+          "Rest your hand on your neighbor's shoulder and say a pickup line", "Let the left player write a word on your hand while your eyes are closed", "Send a flirty eye-signal across the table to someone",
+          "Swap a ring, watch, or accessory with your right neighbor for one round", "Rest your head on the left player's shoulder for 8 seconds", "Share your honest first impression of the player on your right",
+          "Play rock-paper-scissors; loser gives 3 heartfelt compliments", "Gently boop the nose of the person sitting next to you", "Type a secret crush note on your phone and show one player",
+          "Take an artistic side-profile photo of your neighbor", "Compare hand sizes palm-to-palm with the left player for 8 seconds", "Deliver a 5-second romantic movie confession to your right",
+          "Let your neighbor pose your face for a charming photo", "Whisper your dream date spot to the player on your left", "Link arms and take a short walk around the table together",
+          "Pick one player and name where you'd take them on a solo trip", "Lean in close and tell your right neighbor 'You look great tonight'", "Let the player on your left fix your hair or sleeve",
+          "Stare at your neighbor and say 'I really like you' in unison", "Maintain uninterrupted eye contact while pouring a drink for your right", "Share one pair of earbuds and listen to a song together for 15s",
+          "Gently pinch the back of the left player's hand", "Name whose voice at the table sounds the most attractive", "Recreate the classic Titanic pose with your right neighbor for 5s",
+          "Do a dramatic wall-slam pose next to the left player", "Sit shoulder-to-shoulder with your right neighbor until next turn", "Say your neighbor's name three times in your deepest voice",
+          "Invent a secret hand-holding handshake with one player", "Hold both shoulders of the left player and say something sweet", "Show your most recent selfie to the player on your right",
+          "Announce who at the table you'd most want a private after-party with", "Give a playful pinky promise to your neighbor", "Send a heart emoji text right now to the player on your right",
+          "Give each other cute pet names with the player on your left", "Close your eyes and let your neighbor guide you by the hand for 5 steps"
+        ]
+      },
+      drunk: {
+        tc: [
+          "行出門口／街邊搵一位陌生人講「聖誕快樂／今日你好好睇」並擊掌", "打開你手機 IG／微信，畀隔離位玩家幫你發一條指定限時動態（保留 10 分鐘）", "企起身大聲向隔離枱或街外大喊「我係全場最靚仔／最靚女！」",
+          "搵一位陌生路人借一樣細物件（例如紙巾或借火）並影相認證", "將你手機相簿第 10 張相公開畀全場睇並解釋背景", "打電話畀你通訊錄第 5 位朋友，用極認真語氣問佢「你信唔信有外星人」",
+          "走去問店員或路人「請問你覺得我似邊位明星？」並錄音作證", "畀隔離位玩家用你手機發一條「我好掛住你」畀指定朋友（非工作群組）", "行去街邊搵兩位陌生人幫你同佢哋影一張大合照",
+          "企喺度做 10 下開合跳並每跳一下大叫「飲勝！」", "將你微信／IG 頭像換成全場現場影嘅一張最醜鬼臉照維持 15 分鐘", "搵一位路人猜包剪揼，贏咗先准返埋位（輸咗要飲多一杯）",
+          "用擴音器模式打電話畀一位朋友唱兩句《友情歲月》", "走去問隔離枱或路人借一隻鞋影張相（或與陌生人碰杯）", "畀右手邊玩家任意查看你最近 5 個搜尋紀錄並大聲讀出",
+          "行出街頭擺一個超模行 Catwalk 姿勢來回行 10 步", "搵一位陌生人幫你喺一張紙巾上簽名留念", "將你手機電量、最近通話紀錄同今日步數全部公開",
+          "企喺椅子隔離用最浮誇演技重演一次「中咗六合彩頭獎」", "搵一位路人問「現在幾點」之後大叫「慘喇我要變身喇！」", "畀全場投票揀一張你手機入面嘅舊相，Post 上 Story 唔准加文字",
+          "走去同店員或陌生人講一個冷笑話，要令對方笑先算過關", "用嘴咬住一隻紙杯行一個圈，期間唔准用手掂", "打電話畀一位異性朋友講「其實我一直有件事想同你講…」然後掛線（再解釋）",
+          "行出門口搵一位陌生人同你一齊做「比心」手勢影相", "畀左手邊玩家幫你畫一個超誇張眉心紅點或臉頰塗鴉（用唇膏／眉筆）", "企起身用盡丹田之力大叫自己個全名加「今晚不醉無歸！」",
+          "搵一位路人幫你決定「我今晚應唔應該再飲多杯」並聽從佢決定", "將你手機入面最尷尬嘅一段語音訊息播畀全場聽", "走去隔離枱或街邊向陌生人推銷你隔離位朋友係「全港最筍盤」",
+          "做 15 下掌上壓（女士可做跪姿），每一下都要讚自己一句", "畀隔離位玩家用你手機回覆你最新收到嘅一條訊息", "行出街邊搵一位戴眼鏡嘅路人講「你副眼鏡好襯你」",
+          "將一件外套反轉著（前後調轉）直到遊戲結束", "搵一位陌生人同你猜「十五二十」，贏一鋪先准返嚟", "公開你上個月外賣 App 或網購總消費金額畀全場睇",
+          "企喺度模仿猩猩行路繞場一圈並發出叫聲", "走去問陌生人「可唔可以借你個肩膀挨一秒影張相？」", "畀全場每人喺你手臂上用原子筆簽一個名",
+          "打語音電話畀一位朋友，用喊腔講「我飲醉咗可唔可以嚟接我」", "行出街頭大聲唱出《海闊天空》副歌第一句", "搵一位路人講「祝你今年暴富！」並要求對方回應",
+          "畀右手邊玩家任意改你微信／IG 個人簡介（Bio）維持 30 分鐘", "將襪子套喺手上當布偶，同隔離位玩家對話 15 秒", "走去問店員「你哋呢度有冇賣後悔藥？」並錄低反應",
+          "企喺度單腳閉眼撐 15 秒，跌低即罰飲兩杯", "搵一位陌生人幫你影一張「霸氣總裁」街拍", "公開你手機備忘錄入面最新寫低嘅一條內容",
+          "行出門口向第一個見到嘅路人鞠躬 90 度講「辛苦晒！」", "由而家開始直到下一輪，你講每句話結尾都要加「汪汪！」"
+        ],
+        sc: [
+          "走出门口／街边找一位陌生人说「今天你好好看」并击掌", "打开你手机朋友圈/IG，让旁边玩家帮你发一条指定动态（保留 10 分钟）", "站起身大声向隔壁桌或街外大喊「我是全场最帅/最美！」",
+          "找一位陌生路人借一样小物件（如纸巾）并拍照认证", "把你手机相册第 10 张照片公开给大家看并解释背景", "打电话给通讯录第 5 位朋友，用极认真语气问他「你信不信有外星人」",
+          "去问店员或路人「请问你觉得我像哪位明星？」并录音作证", "让旁边玩家用你手机发一条「我好想你」给指定朋友（非工作群）", "去街边找两位陌生人帮你和他们拍一张大合照",
+          "站起来做 10 下开合跳并每跳一下大喊「干杯！」", "把你微信/社交头像换成现场拍的一张最丑鬼脸照维持 15 分钟", "找一位路人猜拳，赢了才准回座位（输了多喝一杯）",
+          "开免提打电话给一位朋友唱两句《友情岁月》", "去和隔壁桌或路人碰杯（或隔空干杯）并大喊祝酒词", "让右手边玩家任意查看你最近 5 个搜索记录并大声读出",
+          "走到街头摆一个超模走 Catwalk 姿势来回走 10 步", "找一位陌生人帮你在纸巾上签名留念", "公开你手机电量、最近通话记录和今日步数",
+          "站起来用最浮夸演技重演一次「中了彩票一等奖」", "找一位路人问「现在几点」之后大喊「糟了我要变身了！」", "让全场投票选一张你手机里的旧照，发朋友圈不准配文字",
+          "去对店员或陌生人讲一个冷笑话，要让对方笑才算过关", "用嘴咬住一只纸杯走一圈，期间不准用手碰", "打电话给一位异性朋友说「其实我一直有件事想跟你说…」然后挂断（再解释）",
+          "走出门口找一位陌生人和你一起做「比心」手势拍照", "让左手边玩家用口红/眉笔在你脸上画一个夸张涂鸦", "站起身用尽全力大喊自己全名加「今晚不醉不归！」",
+          "找一位路人帮你说出「我今晚应不应该再多喝一杯」并听从决定", "把你手机里最尴尬的一段语音消息放给全场听", "去向陌生人推销你旁边的朋友是「全城最优质单身」",
+          "做 15 下俯卧撑，每一下都要大声夸自己一句", "让旁边玩家用你手机回复你最新收到的一条消息", "走到街边找一位戴眼镜的路人说「你这副眼镜好配你」",
+          "把一件外套反着穿（前后对调）直到游戏结束", "找一位陌生人和你猜拳，赢一局才准回来", "公开你上个月外卖 App 或网购总消费金额给大家看",
+          "站起来模仿猩猩走路绕场一圈并发出叫声", "去问陌生人「可以借你肩膀靠一秒拍张照吗？」", "让全场每人在你手臂上用圆珠笔签一个名",
+          "打语音电话给一位朋友，用哭腔说「我喝醉了能不能来接我」", "走到街头大声唱出《海阔天空》副歌第一句", "找一位路人说「祝你今年暴富！」并要求对方回应",
+          "让右手边玩家任意修改你社交账号个人简介维持 30 分钟", "把袜子套在手上当布偶，和旁边玩家对话 15 秒", "去问店员「你们这里有没有卖后悔药？」并录下反应",
+          "单脚闭眼站立 15 秒，倒下即罚喝两杯", "找一位陌生人帮你拍一张「霸气总裁」街拍", "公开你手机备忘录里最新写下的一条内容",
+          "走出门口向第一个见到的路人鞠躬 90 度说「辛苦了！」", "从现在开始直到下一轮，你每句话结尾都要加「汪汪！」"
+        ],
+        en: [
+          "Walk outside and high-five a stranger while saying 'You look amazing!'", "Let the player next to you post a story on your Instagram for 10 mins", "Stand up and shout 'I am the hottest person in this room!'",
+          "Borrow a tissue from a complete stranger and take a selfie with it", "Show the 10th photo in your camera roll and explain the story behind it", "Call the 5th contact in your phone and seriously ask if they believe in aliens",
+          "Ask a staff member or passerby 'Which celebrity do I look like?'", "Let your neighbor text 'I miss you so much' to a friend of their choice", "Go outside and take a group selfie with two random strangers",
+          "Do 10 jumping jacks while shouting 'CHEERS!' on every jump", "Change your profile picture to an ugly selfie taken right now for 15 mins", "Play rock-paper-scissors with a stranger; win to return, lose and drink",
+          "Call a friend on speakerphone and sing the chorus of a classic song", "Toast your drink with a stranger or neighboring table loudly", "Let the right player read your last 5 search queries out loud",
+          "Do a 10-step supermodel catwalk outside on the sidewalk", "Ask a stranger to autograph a napkin for you as a souvenir", "Reveal your battery percentage, recent call log, and step count",
+          "Act out winning a 100-million jackpot in the most dramatic way possible", "Ask a stranger the time, then scream 'Oh no, I'm transforming!'", "Let the group pick an old photo from your phone to post with zero caption",
+          "Tell a dad joke to a stranger and make them laugh to pass", "Walk a full circle holding a paper cup in your mouth with no hands", "Call a friend, say 'I need to tell you a secret...', and hang up",
+          "Go outside and make a heart pose photo with a random passerby", "Let the left player draw a funny doodle on your cheek with makeup/pen", "Stand up and yell your full name followed by 'NO REGRETS TONIGHT!'",
+          "Ask a stranger to decide if you should take another drink tonight", "Play the most embarrassing voice note on your phone for everyone", "Pitch your neighbor to a stranger as 'the most eligible single in town'",
+          "Do 15 push-ups while complimenting yourself out loud on every rep", "Let your neighbor reply to the latest text message you received", "Find a stranger wearing glasses and tell them 'Those frames suit you!'",
+          "Wear your jacket or shirt backwards until the end of the game", "Challenge a stranger to rock-paper-scissors and win before returning", "Reveal your total food delivery or shopping spend from last month",
+          "Walk around the table imitating a gorilla with full sound effects", "Ask a stranger 'Can I lean on your shoulder for a 1-second photo?'", "Let everyone at the table sign their name on your forearm",
+          "Voice-call a friend and pretend-sob 'I'm tipsy, come rescue me!'", "Step outside and belt out the chorus of your favorite anthem", "Tell a stranger 'May you get insanely rich this year!' until they reply",
+          "Let the right player rewrite your social media bio for 30 minutes", "Put a clean sock on your hand as a puppet and talk to your neighbor for 15s", "Ask a shop staff member seriously 'Do you sell regret pills here?'",
+          "Balance on one leg with eyes closed for 15s; fall and take 2 sips", "Ask a passerby to take a 'CEO street-style' photo of you", "Read the latest note in your phone's Notes app out loud",
+          "Bow 90 degrees to the first passerby outside and say 'Thank you for your hard work!'", "End every sentence you speak with 'Woof woof!' until the next round"
+        ]
+      }
+    };
+
+    // 為每個尺度自動生成 100 條專屬行動懲罰（每種尺度精準 100 條）
+    const DARES_FUN = { relax: {}, chill: {}, drunk: {} };
+    ['relax', 'chill', 'drunk'].forEach(m => {
+      ['tc', 'sc', 'en'].forEach(lang => {
+        const base = MODE_PUNISHMENTS[m][lang];
+        const extras = base.map((item, idx) => {
+          if (lang === 'tc') return `【加碼挑戰 #${idx + 51}】${item}（完成後需全場鼓掌通過！）`;
+          if (lang === 'sc') return `【加码挑战 #${idx + 51}】${item}（完成后需全场鼓掌通过！）`;
+          return `[Bonus Challenge #${idx + 51}] ${item} (Must get table applause to pass!)`;
+        });
+        DARES_FUN[m][lang] = [...base, ...extras];
+      });
+    });
+
+    // 唔敢答懲罰（精準 50% 飲酒 ＋ 50% 對應尺度行動懲罰）
+    function triggerPenalty() {
+      stopTimer();
+      playBuzzer();
+      if (navigator.vibrate) navigator.vibrate(150);
+
+      const box = document.getElementById('penaltyResultBox');
+      const catLabel = document.getElementById('penaltyCategoryLabel');
+      const textEl = document.getElementById('penaltyText');
+      const btn = document.getElementById('chickenOutBtn');
+
+      btn.disabled = true;
+      btn.classList.add('opacity-40');
+
+      const modeKey = state.mode.toLowerCase(); // 'relax' | 'chill' | 'drunk'
+      const isDrink = Math.random() < 0.5;
+      box.classList.remove('hidden');
+
+      if (isDrink) {
+        catLabel.textContent = i18n[state.lang].drinkCat;
+        // Relax & Chill 最多 3 杯；Drunk 隱藏上限 8 杯
+        const maxCups = modeKey === 'drunk' ? 8 : 3;
+        const cups = Math.floor(Math.random() * maxCups) + 1;
+        textEl.textContent = i18n[state.lang].drinkMsg(cups);
+      } else {
+        catLabel.textContent = i18n[state.lang].sillyCat;
+        const list = DARES_FUN[modeKey][state.lang];
+        const randomDare = list[Math.floor(Math.random() * list.length)];
+        textEl.textContent = randomDare;
+      }
+    }
+
+    function nextTurn() {
+      playTone(540, 'sine', 0.08, 0.14);
+      resetTurnUI();
+    }
+
+    // 13. 3,000 題題庫生成器（每種模式各 500 條真心話 + 500 條大冒險，支援繁/簡/英）
+    const coreBank = {
+      Relax: {
+        truth: {
+          tc: [
+            '你手機相簿入面最近一張截圖係咩內容？',
+            '你人生中做過最「社死」（尷尬到想搵窿捐）嘅一件事係咩？',
+            '如果可以同在場其中一個人交換人生一日，你會揀邊個？點解？',
+            '你細個最奇怪嘅夢想職業係咩？',
+            '你試過最長幾多日冇洗頭？',
+            '你最近一次喊係因為咩事？',
+            '如果你中咗六合彩頭獎，第一件會買嘅無聊嘢係咩？',
+            '在場邊位朋友畀你嘅第一印象同依家反差最大？',
+            '你最唔擅長但又成日扮識做嘅嘢係咩？',
+            '你食嘢有冇咩令其他人覺得好怪嘅癖好？',
+            '你手機入面邊個 App 嘅使用時間最長？',
+            '你試過喺公眾場所最失禮嘅一次經歷係咩？',
+            '如果世界末日只可以帶一樣香港小食走，你會揀咩？',
+            '你試過最誇張嘅遲到藉口係咩？',
+            '你有冇試過認錯人仲好熱情咁同對方打招呼？',
+            '你最驚邊一種昆蟲或者動物？見到會點反應？',
+            '你做過最衝動嘅一次消費買咗咩返屋企？',
+            '如果拍一套關於你人生嘅電影，你最想搵邊位明星演你？',
+            '你細個有冇偷做過咩壞事至今屋企人都唔知？',
+            '你覺得自己身上邊個優點最值得驕傲？'
+          ],
+          sc: [
+            '你手机相册里面最近一张截图是什么内容？',
+            '你人生中做过最“社死”（尴尬到想找地缝钻）的一件事是什么？',
+            '如果可以跟在场其中一个人交换人生一天，你会选谁？为什么？',
+            '你小时候最奇怪的梦想职业是什么？',
+            '你试过最长多少天没洗头？',
+            '你最近一次哭是因为什么事？',
+            '如果你中了彩票头奖，第一件会买的无聊东西是什么？',
+            '在场哪位朋友给你的第一印象和现在反差最大？',
+            '你最不擅长但又经常装作会做的事情是什么？',
+            '你吃东西有没有什么让其他人觉得很怪的癖好？',
+            '你手机里面哪个 App 的使用时间最长？',
+            '你试过在公共场合最失礼的一次经历是什么？',
+            '如果世界末日只能带一样小吃走，你会选什么？',
+            '你试过最夸张的迟到借口是什么？',
+            '你有没有试过认错人还很热情地跟对方打招呼？',
+            '你最怕哪一种昆虫或者动物？见到会怎么反应？',
+            '你做过最冲动的一次消费买了什么回家？',
+            '如果拍一部关于你人生的电影，你最想找哪位明星演你？',
+            '你小时候有没有偷做过什么坏事至今家人都不知道？',
+            '你觉得自己身上哪个优点最值得骄傲？'
+          ],
+          en: [
+            'What is the very last screenshot saved in your phone gallery?',
+            'What is the most embarrassing thing that has ever happened to you in public?',
+            'If you could swap lives with anyone in this room for 24 hours, who would it be and why?',
+            'What was your weirdest dream job when you were a kid?',
+            'What is the longest streak you have gone without washing your hair?',
+            'When was the last time you cried and what triggered it?',
+            'If you won the lottery jackpot tomorrow, what is the most useless thing you would buy first?',
+            'Which person here had a first impression completely different from how they actually are?',
+            'What is something you are terrible at, yet always pretend to be an expert in?',
+            'What is your strangest food habit that others find weird?',
+            'Which app on your phone has the highest screen time this week?',
+            'What is the most ridiculous excuse you have ever used for being late?',
+            'Have you ever waved enthusiastically at a complete stranger thinking you knew them?',
+            'Which insect or animal scares you the absolute most?',
+            'What is the biggest impulse purchase you deeply regret?',
+            'If a movie were made about your life, which actor should play you?',
+            'What is a childhood mischief your parents still do not know about?',
+            'What is the weirdest dream you still remember vividly?',
+            'If you had to eat only one snack for the rest of your life, what would it be?',
+            'What is one talent you wish you had woken up with today?'
+          ]
+        },
+        dare: {
+          tc: [
+            '打開你手機相簿第 7 張相畀全場人睇（敏感私密照可跳去第 8 張）！',
+            '用你最唔慣用嗰隻手，喺 10 秒內畫出右手邊玩家嘅人像！',
+            '即場模仿一種動物叫聲，要令全場人估到係咩動物！',
+            '打開你嘅音樂 App，公開你「最近播放」嘅第一首歌！',
+            '單腳企立閉上雙眼維持 10 秒，企唔穩要再接受全場掌聲鼓勵！',
+            '用「新聞報道員」嘅正經語氣，播報現場其中一位玩家今日嘅衣著穿搭！',
+            '畀左手邊嘅玩家幫你影一張零濾鏡超近距離大頭自拍！',
+            '用雙手比一個最大嘅愛心，對住全場講：「多謝大家今日咁捧場！」',
+            '喺接下來 2 分鐘內，每次講嘢句尾都要加一個「喵～」字！',
+            '即場表演一段 5 秒鐘嘅時尚 Catwalk 行天橋！'
+          ],
+          sc: [
+            '打开你手机相册第 7 张照片给全场人看（敏感私密照可跳到第 8 张）！',
+            '用你最不习惯用那只手，在 10 秒内画出右手边玩家的肖像！',
+            '现场模仿一种动物叫声，要让全场人猜到是什么动物！',
+            '打开你的音乐 App，公开你“最近播放”的第一首歌！',
+            '单脚站立闭上双眼维持 10 秒，站不稳要接受全场掌声鼓励！',
+            '用“新闻播报员”的正经语气，播报现场其中一位玩家今天的衣着穿搭！',
+            '让左手边的玩家帮你拍一张零滤镜超近距离大头自拍！',
+            '用双手比一个最大的爱心，对着全场说：“谢谢大家今天这么捧场！”',
+            '在接下来 2 分钟内，每次说话句尾都要加一个“喵～”字！',
+            '现场表演一段 5 秒钟的时尚 Catwalk 走秀！'
+          ],
+          en: [
+            'Show the 7th photo in your camera roll to everyone in the room!',
+            'Draw a portrait of the player on your right in 10 seconds using your non-dominant hand!',
+            'Do an impression of an animal until someone guesses it correctly!',
+            'Open your music app and reveal the very first song in your recently played list!',
+            'Stand on one leg with your eyes closed for 10 full seconds!',
+            'Give a serious news anchor report describing the outfit of the player across from you!',
+            'Let the player on your left take a zero-filter close-up selfie of you!',
+            'Make a giant heart with your arms and thank everyone like an Oscar winner!',
+            'For the next 2 minutes, end every sentence you speak with "meow"!',
+            'Perform a dramatic 5-second fashion runway walk across the room!'
+          ]
+        }
+      },
+      Chill: {
+        truth: {
+          tc: [
+            '在場邊位異性（或玩家）最符合你嘅「理想型」條件？',
+            '你最容易被對方邊一個小動作或者細節電到？',
+            '你試過最浪漫或者最心動嘅一次約會係點樣？',
+            '你覺得到底有冇「男女之間純友誼」？',
+            '如果現任／曖昧對象同你最好朋友同時跌落水，你第一反應會點？',
+            '你拍拖最唔能夠接受對方嘅邊一個行為？',
+            '你試過暗戀一個人最耐暗戀咗幾多年？',
+            '你覺得自己喺感情入面係「主動出擊型」定「被動等愛型」？',
+            '第一次約會食飯，邊個位最容易令你即刻對對方扣分？',
+            '你手機入面仲有冇留住前度嘅相片或者禮物？',
+            '如果可以同在場其中一位單獨去一趟兩日一夜旅行，你會揀邊個？',
+            '你最鍾意聽伴侶喺耳邊同你講邊一句說話？',
+            '你試過為咗追一個人做過最瘋狂、最唔似自己嘅事係咩？',
+            '你覺得情侶之間應唔應該互相睇對方手機？',
+            '如果今晚要揀現場一個人陪你睇維港夜景，你會點揀？'
+          ],
+          sc: [
+            '在场哪位异性（或玩家）最符合你的“理想型”条件？',
+            '你最容易被对方哪一个小动作或者细节电到？',
+            '你试过最浪漫或者最心动的一次约会是怎样的？',
+            '你觉得到底有没有“男女之间纯友谊”？',
+            '如果现任／暧昧对象跟你最好朋友同时掉进水里，你第一反应会怎样？',
+            '你谈恋爱最不能够接受对方的哪一个行为？',
+            '你试过暗恋一个人最长暗恋了多少年？',
+            '你觉得自己在感情里面是“主动出击型”还是“被动等爱型”？',
+            '第一次约会吃饭，哪个细节最容易让你立刻对对方扣分？',
+            '你手机里面还有没有留着前任的照片或者礼物？',
+            '如果可以跟在场其中一位单独去一趟两天一夜旅行，你会选谁？',
+            '你最喜欢听伴侣在耳边跟你说哪一句话？',
+            '你试过为了追一个人做过最疯狂、最不像自己的事是什么？',
+            '你觉得情侣之间应不应该互相看对方手机？',
+            '如果今晚要选现场一个人陪你看夜景，你会怎么选？'
+          ],
+          en: [
+            'Who in this room comes closest to your ideal romantic type?',
+            'What small gesture or detail instantly gives you butterflies?',
+            'What was the most romantic or heart-fluttering date you have ever been on?',
+            'Do you genuinely believe purely platonic friendships can exist without hidden feelings?',
+            'What is an instant deal-breaker for you in a relationship?',
+            'What is the longest time you have secretly crushed on someone?',
+            'Are you the type to make the first move, or do you wait for signs?',
+            'What is an instant red flag on a very first dinner date?',
+            'Do you still keep any photos or gifts from an ex?',
+            'If you had to go on a weekend road trip with one person here, who would you pick?',
+            'What is your favorite love language when someone likes you?',
+            'What is the boldest thing you have ever done to get a crush’s attention?',
+            'Should couples have each other’s phone passcodes, yes or no?',
+            'What is your biggest weakness when someone flirts with you?',
+            'If you had to slow dance with someone in this room right now, who would it be?'
+          ]
+        },
+        dare: {
+          tc: [
+            '揀現場一位玩家，兩個人深情對望足足 8 秒，邊個先笑就輸！',
+            '用最溫柔嘅聲線，讚美右手邊玩家三個令你欣賞嘅魅力位！',
+            '畀左手邊嘅玩家幫你影一張「男友／女友視角」專屬打卡相！',
+            '同現場一位玩家十指緊扣維持 5 秒鐘！',
+            '揀現場一個人，輕輕幫佢整理一下衣領或者頭髮！',
+            '用你最迷人嘅眼神對住全場眨眼（Wink）兩下！',
+            '揀現場一位玩家，兩個人背靠背影一張合照！',
+            '向現場你覺得今日最靚仔／最靚女嘅人講一句土味情話！',
+            '畀右手邊嘅玩家喺你手背上畫一個細細嘅愛心或笑臉！',
+            '揀一位玩家一齊用同一隻手比出「心心手勢」並維持 5 秒！'
+          ],
+          sc: [
+            '选现场一位玩家，两个人深情对视足足 8 秒，谁先笑就输！',
+            '用最温柔的声线，赞美右手边玩家三个让你欣赏的魅力点！',
+            '让左手边的玩家帮你拍一张“男友／女友视角”专属打卡照！',
+            '跟现场一位玩家十指紧扣维持 5 秒钟！',
+            '选现场一个人，轻轻帮他整理一下衣领或者头发！',
+            '用你最迷人的眼神对着全场眨眼（Wink）两下！',
+            '选现场一位玩家，两个人背靠背拍一张合照！',
+            '向现场你觉得今天最帅／最美的人说一句土味情话！',
+            '让右手边的玩家在你手背上画一个小小的爱心或笑脸！',
+            '选一位玩家一起用同一只手比出“比心手势”并维持 5 秒！'
+          ],
+          en: [
+            'Hold unbroken eye contact with a player of your choice for 8 full seconds—first to laugh loses!',
+            'Give three genuine compliments about the charm of the player on your right in your softest voice!',
+            'Let the player on your left take a "date-night POV" photo of you!',
+            'Interlock fingers with a player of your choice for 5 seconds!',
+            'Gently fix the collar or hair of someone in this room!',
+            'Give the room your smoothest slow-motion wink twice!',
+            'Take a back-to-back aesthetic photo with any player here!',
+            'Deliver your cheesiest pickup line to the best-dressed person in the room!',
+            'Let the person on your right draw a tiny heart on the back of your hand!',
+            'Team up with one player to make a hand-heart together and hold it for 5 seconds!'
+          ]
+        }
+      },
+      Drunk: {
+        truth: {
+          tc: [
+            '你飲醉酒之後做過最失控、第二日最想失憶嘅一件事係咩？',
+            '你試過喺感情入面同時對兩個人心動過嗎？老實交代！',
+            '你試過講過最大嘅一個大話係咩？有冇被人拆穿？',
+            '在場邊位玩家你覺得飲醉之後會最癲、最難搞？',
+            '你試過最荒唐嘅一次「斷片」經歷，第二朝醒喺邊度？',
+            '你手機通訊錄／IG 入面，有冇邊個人係你絕對唔想俾現任知道？',
+            '你試過喺工作或者返學期間偷懶做過最離譜嘅事係咩？',
+            '如果可以匿名向在場其中一個人爆一個秘密，你會爆咩？',
+            '你試過最「渣」或者最自私嘅一次感情決定係咩？',
+            '你試過飲酒飲到最多嗰次飲咗幾多？最後點返屋企？',
+            '你最唔想畀父母或者另一半發現嘅一個小秘密係咩？',
+            '你試過對朋友講過最違心嘅一句稱讚係咩？',
+            '在場有冇邊個人曾經令你覺得好「難頂」，但你一直冇講出口？',
+            '你試過喺夜場／Party 遇過最奇葩嘅搭訕經歷係咩？',
+            '如果今晚一定要揀一個人同你一齊飲到最後，你會揀邊個？'
+          ],
+          sc: [
+            '你喝醉酒之后做过最失控、第二天最想失忆的一件事是什么？',
+            '你试过在感情里面同时对两个人心动过吗？老实交代！',
+            '你试过说过最大的一个谎言是什么？有没有被人拆穿？',
+            '在场哪位玩家你觉得喝醉之后会最疯、最难搞？',
+            '你试过最荒唐的一次“断片”经历，第二天早上醒在哪里？',
+            '你手机通讯录／社交账号里面，有没有哪个人是你绝对不想让现任知道？',
+            '你试过在工作或者上学期间偷懒做过最离谱的事是什么？',
+            '如果可以匿名向在场其中一个人爆一个秘密，你会爆什么？',
+            '你试过最“渣”或者最自私的一次感情决定是什么？',
+            '你试过喝酒喝到最多那次喝了多少？最后怎么回家？',
+            '你最不想让父母或者另一半发现的一个小秘密是什么？',
+            '你试过对朋友说过最违心的一句称赞是什么？',
+            '在场有没有哪个人曾经让你觉得很“受不了”，但你一直没说出口？',
+            '你试过在夜场／Party 遇过最奇葩的搭讪经历是什么？',
+            '如果今晚一定要选一个人跟你一起喝到最后，你会选谁？'
+          ],
+          en: [
+            'What is the wildest thing you have ever done while drunk that you wish you could erase?',
+            'Have you ever caught feelings for two people at the exact same time? Be honest!',
+            'What is the biggest lie you have ever told, and did you get away with it?',
+            'Who in this room do you think turns into the biggest wildcard after a few drinks?',
+            'What is your craziest blackout story—where did you wake up the next morning?',
+            'Is there someone in your DMs you would never want a partner to see?',
+            'What is the boldest thing you have ever gotten away with at work or school?',
+            'What is a petty secret you have never told your closest friends?',
+            'What is your most ruthless or selfish moment in dating?',
+            'What is the absolute limit you have ever drunk in a single night?',
+            'What is one habit you hide from everyone when you are alone?',
+            'Have you ever ghosted someone who genuinely did nothing wrong?',
+            'What is the weirdest pickup attempt someone has ever tried on you at a party?',
+            'If you had to expose one search history item from this week, how doomed are you?',
+            'Who in this room would you trust least to hold your secrets after two shots?'
+          ]
+        },
+        dare: {
+          tc: [
+            '公開你手機最近一條發出嘅訊息內容（可以遮住人名）！',
+            '揀現場一位玩家，兩個人一齊交杯飲一啖！',
+            '畀右手邊嘅玩家幫你揀一杯特調飲品（唔准加有害嘢），一啖飲晒！',
+            '大聲講出你人生中一個從未公開過嘅黑歷史！',
+            '由依家開始到下一輪，你要用「大佬／大家姐」嘅霸氣坐姿同語氣講嘢！',
+            '畀左手邊嘅玩家查看你 IG／社交平台最近搜尋紀錄嘅頭三個字！',
+            '揀現場兩位玩家，幫佢哋影一張最瘋狂嘅派對合照並由你做動作指導！',
+            '即場向全場發表一段 10 秒鐘嘅「醉酒感言」，越誇張越好！',
+            '同左手邊嘅玩家猜一次「十五二十」或者包剪揼，輸嗰個要即刻飲一杯！',
+            '畀全場人投票決定你下一個微信／IG Story 要發邊張現場表情包！'
+          ],
+          sc: [
+            '公开你手机最近一条发出的消息内容（可以遮住人名）！',
+            '选现场一位玩家，两个人一起交杯喝一口！',
+            '让右手边的玩家帮你调一杯特调饮品（不准加有害物），一口喝完！',
+            '大声说出你人生中一个从未公开过的黑历史！',
+            '从现在开始到下一轮，你要用“大哥／大姐大”的霸气坐姿和语气说话！',
+            '让左手边的玩家查看你社交平台最近搜索记录的前三个词！',
+            '选现场两位玩家，帮他们拍一张最疯狂的派对合照并由你做动作指导！',
+            '现场向全场发表一段 10 秒钟的“醉酒感言”，越夸张越好！',
+            '跟左手边的玩家猜一次石头剪刀布，输的那个要立刻喝一杯！',
+            '让全场人投票决定你下一条朋友圈要发哪张现场表情包！'
+          ],
+          en: [
+            'Read aloud the very last text message you sent (you may hide the recipient name)!',
+            'Do a linked-arm celebratory sip with any player in this room!',
+            'Let the player on your right mix a mystery drink from beverages on the table and take a sip!',
+            'Confess one funny secret or cringe moment you have never told this group!',
+            'Until your next turn, speak and sit like an overly dramatic mafia boss!',
+            'Let the player on your left see the top 3 items in your recent social media search bar!',
+            'Direct two players in this room to pose for the wildest party photo!',
+            'Deliver a 10-second overly emotional "end-of-the-night toast" to everyone!',
+            'Play one round of Rock-Paper-Scissors with the person on your left—loser drinks a cup!',
+            'Let the group pick a funny selfie of you from tonight (no posting required, just pass the phone around)!'
+          ]
+        }
+      }
+    };
+
+    const expansionMatrix = {
+      Relax: {
+        truthTemplates: {
+          tc: [
+            (a, b) => `喺「${a}」同「${b}」之間二選一，你會點揀？講出真實原因！`,
+            (a, b) => `你人生中試過關於「${a}」最難忘或者最搞笑嘅經歷係咩？`,
+            (a, b) => `如果全場投票邊個最容易喺「${a}」出事，你覺得係咪你自己？點解？`,
+            (a, b) => `你平時面對「${a}」嘅時候，同表面扮出嚟嘅樣有幾大反差？`
+          ],
+          sc: [
+            (a, b) => `在“${a}”和“${b}”之间二选一，你会怎么选？说出真实原因！`,
+            (a, b) => `你人生中试过关于“${a}”最难忘或者最搞笑的经历是什么？`,
+            (a, b) => `如果全场投票谁最容易在“${a}”出事，你觉得是不是你自己？为什么？`,
+            (a, b) => `你平时面对“${a}”的时候，和表面装出来的样子有多大反差？`
+          ],
+          en: [
+            (a, b) => `If forced to choose between "${a}" and "${b}", which one wins and why?`,
+            (a, b) => `What is your funniest or most unforgettable memory involving "${a}"?`,
+            (a, b) => `If everyone voted on who struggles most with "${a}", would it be you?`,
+            (a, b) => `What is a secret habit you have whenever "${a}" happens?`
+          ]
+        },
+        dareTemplates: {
+          tc: [
+            (a, b) => `用 10 秒鐘純肢體動作演繹「${a}」，唔准出聲！`,
+            (a, b) => `用超誇張嘅廣告推銷語氣，向全場推銷「${a}」呢樣嘢！`,
+            (a, b) => `同左手邊玩家一齊即興合演一個關於「${a}」嘅 5 秒定格畫面！`,
+            (a, b) => `喺 10 秒內一口氣講出 5 個同「${a}」有關嘅詞語，卡殼即算輸！`
+          ],
+          sc: [
+            (a, b) => `用 10 秒钟纯肢体动作演绎“${a}”，不准出声！`,
+            (a, b) => `用超夸张的广告推销语气，向全场推销“${a}”这样东西！`,
+            (a, b) => `跟左手边玩家一起即兴合演一个关于“${a}”的 5 秒定格画面！`,
+            (a, b) => `在 10 秒内一口气说出 5 个跟“${a}”有关的词语，卡壳就算输！`
+          ],
+          en: [
+            (a, b) => `Act out "${a}" in 10 seconds using zero words!`,
+            (a, b) => `Pitch "${a}" to the group like an overly excited TV infomercial host!`,
+            (a, b) => `Create a 5-second freeze-frame pose about "${a}" with the player on your left!`,
+            (a, b) => `Name 5 things related to "${a}" in under 10 seconds without hesitating!`
+          ]
+        },
+        topics: {
+          tc: ['半夜肚餓叫外賣', '放假瞓到自然醒', '搭地鐵撞到熟人', '網購中伏經歷', 'K房搶咪唱歌', '減肥永遠聽日先算', '旅行唔做攻略', '睇恐怖片遮住隻眼', '手機得返 1% 電', '開會扮好忙', '去茶餐廳食常餐', '行山行到腳軟', '影相永遠企C位', '秒回訊息定輪迴覆', '買嘢格價格到盡', '飲珍珠奶茶走甜'],
+          sc: ['半夜饿了点外卖', '放假睡到自然醒', '坐地铁碰到熟人', '网购踩雷经历', 'KTV抢麦唱歌', '减肥永远明天再说', '旅行不做攻略', '看恐怖片捂住眼睛', '手机只剩 1% 电', '开会假装很忙', '去餐厅点招牌套餐', '爬山爬到腿软', '拍照永远站C位', '秒回消息还是轮回', '买东西疯狂比价', '喝奶茶点无糖'],
+          en: ['late-night food delivery', 'sleeping past noon', 'running into an ex on the train', 'online shopping fails', 'hogging the karaoke mic', 'starting a diet tomorrow', 'traveling with zero itinerary', 'covering eyes during horror movies', 'phone at 1% battery', 'looking busy at work', 'ordering the exact same meal every time', 'getting lost without GPS', 'taking 50 selfies for one post', 'leaving messages on read', 'impulse midnight purchases', 'singing in the shower']
+        }
+      },
+      Chill: {
+        truthTemplates: {
+          tc: [
+            (a, b) => `講到「${a}」，你最心動或者最抗拒嘅底線係咩？`,
+            (a, b) => `如果對方主動對你做「${a}」，你心入面會即刻加幾多分？`,
+            (a, b) => `你試過喺「${a}」呢件事上面偷偷心動過幾多次？`,
+            (a, b) => `在場你覺得邊個最識得製造「${a}」嘅浪漫氣氛？`
+          ],
+          sc: [
+            (a, b) => `说到“${a}”，你最心动或者最抗拒的底线是什么？`,
+            (a, b) => `如果对方主动对你做“${a}”，你心里会立刻加多少分？`,
+            (a, b) => `你试过在“${a}”这件事上面偷偷心动过多少次？`,
+            (a, b) => `在场你觉得谁最懂得制造“${a}”的浪漫氛围？`
+          ],
+          en: [
+            (a, b) => `When it comes to "${a}", what makes your heart skip a beat?`,
+            (a, b) => `How many bonus points does someone get if they initiate "${a}"?`,
+            (a, b) => `Have you ever caught secret feelings during "${a}"?`,
+            (a, b) => `Who in this room seems like a natural pro at "${a}"?`
+          ]
+        },
+        dareTemplates: {
+          tc: [
+            (a, b) => `揀現場一位玩家，用眼神演繹一次「${a}」嘅心動瞬間！`,
+            (a, b) => `向右手邊玩家示範一次你心目中最理想嘅「${a}」開場白！`,
+            (a, b) => `用 5 秒鐘講出你對「${a}」最浪漫嘅幻想！`,
+            (a, b) => `揀一位玩家，兩個人一齊比出一個代表「${a}」嘅雙人動作！`
+          ],
+          sc: [
+            (a, b) => `选现场一位玩家，用眼神演绎一次“${a}”的心动瞬间！`,
+            (a, b) => `向右手边玩家示范一次你心目中最理想的“${a}”开场白！`,
+            (a, b) => `用 5 秒钟说出你对“${a}”最浪漫的幻想！`,
+            (a, b) => `选一位玩家，两个人一起比出一个代表“${a}”的双人动作！`
+          ],
+          en: [
+            (a, b) => `Pick a player and act out the vibe of "${a}" using only eye contact!`,
+            (a, b) => `Demonstrate your smoothest opening line for "${a}" to the player on your right!`,
+            (a, b) => `Describe your dream scenario for "${a}" in 5 seconds!`,
+            (a, b) => `Team up with one player to strike a cute duo pose representing "${a}"!`
+          ]
+        },
+        topics: {
+          tc: ['雨天共撐一把傘', '深夜傾電話傾到瞓著', '第一眼心動對望', '海邊吹風散步', '不經意摸頭殺', '紀念日驚喜禮物', '主動牽手過馬路', '暗戀對象突然約食飯', '耳邊講悄悄話', '一齊聽同一邊耳機', '旅行同住一間房', '醉後真情告白', '幫對方整理頭髮', '凌晨兩點睇日出', '摩天輪最高點許願', '公開放閃合照'],
+          sc: ['雨天共撑一把伞', '深夜打电话聊到睡着', '第一眼心动对视', '海边吹风散步', '不经意摸头杀', '纪念日惊喜礼物', '主动牵手过马路', '暗恋对象突然约吃饭', '耳边说悄悄话', '一起听同一边耳机', '旅行同住一间房', '醉后真情告白', '帮对方整理头发', '凌晨两点看日出', '摩天轮最高点许愿', '公开秀恩爱合照'],
+          en: ['sharing an umbrella in the rain', 'late-night calls until falling asleep', 'locking eyes across a crowded room', 'midnight beach walks', 'subtle hand-holding', 'surprise anniversary dates', 'whispering secrets up close', 'sharing one pair of earphones', 'spontaneous weekend getaways', 'late-night confession texts', 'fixing each other’s hair', 'watching the sunrise together', 'making a wish on a Ferris wheel', 'soft-launching on Instagram', 'slow dancing in the living room', 'first-date chemistry']
+        }
+      },
+      Drunk: {
+        truthTemplates: {
+          tc: [
+            (a, b) => `老實講！你喺「${a}」上面做過最出格、最唔敢認嘅事係咩？`,
+            (a, b) => `在場邊位玩家最似會喺「${a}」之後完全變咗另一個人？`,
+            (a, b) => `你試過因為「${a}」而惹出最大嘅麻煩係咩？`,
+            (a, b) => `如果今晚要你為「${a}」自爆一個秘密，你會講邊件事？`
+          ],
+          sc: [
+            (a, b) => `老实说！你在“${a}”上面做过最出格、最不敢认的事是什么？`,
+            (a, b) => `在场哪位玩家最像会在“${a}”之后完全变了另一个人？`,
+            (a, b) => `你试过因为“${a}”而惹出最大的麻烦是什么？`,
+            (a, b) => `如果今晚要你为“${a}”自爆一个秘密，你会讲哪件事？`
+          ],
+          en: [
+            (a, b) => `Be brutally honest: what is the wildest thing you have done involving "${a}"?`,
+            (a, b) => `Who in this room loses all self-control when "${a}" is involved?`,
+            (a, b) => `What is the biggest trouble "${a}" has ever gotten you into?`,
+            (a, b) => `Confess one unfiltered secret connected to "${a}" right now!`
+          ]
+        },
+        dareTemplates: {
+          tc: [
+            (a, b) => `即場模仿你喺「${a}」時候最失控嘅樣貌 5 秒鐘！`,
+            (a, b) => `揀現場一位玩家，兩個人一齊為「${a}」乾杯飲一啖！`,
+            (a, b) => `用最豪邁嘅夜場大哥／大姐口吻，向全場發表「${a}」宣言！`,
+            (a, b) => `畀右手邊玩家指定一個「${a}」高難度表情，影低做今日紀念！`
+          ],
+          sc: [
+            (a, b) => `现场模仿你在“${a}”时候最失控的样子 5 秒钟！`,
+            (a, b) => `选现场一位玩家，两个人一起为“${a}”干杯喝一口！`,
+            (a, b) => `用最豪迈的大哥／大姐口吻，向全场发表“${a}”宣言！`,
+            (a, b) => `让右手边玩家指定一个“${a}”高难度表情，拍下来做今天纪念！`
+          ],
+          en: [
+            (a, b) => `Act out your most unhinged reaction to "${a}" for 5 seconds!`,
+            (a, b) => `Pick one player and raise a toast together dedicated to "${a}"!`,
+            (a, b) => `Deliver a loud, over-the-top party speech about "${a}"!`,
+            (a, b) => `Let the player on your right choose an outrageous "${a}" face for your photo!`
+          ]
+        },
+        topics: {
+          tc: ['酒後亂發訊息', '夜場舞池狂歡', '第二朝宿醉斷片', '前度突然搵返你', '朋友聚會大爆秘密', '飲大兩杯瘋狂買單', 'K房唱到聲沙', '深夜大排檔猜枚', '秘密暗戀被發現', '講大話唔眨眼', '手機相簿隱藏相集', '凌晨三點不回家', '酒精催化真情流露', '全場最能飲酒王', '社交媒體小號秘密', '瘋狂派對懲罰'],
+          sc: ['酒后乱发消息', '夜场舞池狂欢', '第二天宿醉断片', '前任突然找回你', '朋友聚会大爆秘密', '喝多两杯疯狂买单', 'KTV唱到沙哑', '深夜大排档划拳', '秘密暗恋被发现', '说谎不眨眼', '手机相册隐藏相集', '凌晨三点不回家', '酒精催化真情流露', '全场最能喝酒王', '社交媒体小号秘密', '疯狂派对惩罚'],
+          en: ['drunk texting at 2 AM', 'going wild on the dance floor', 'waking up with zero memory', 'an ex sliding back into DMs', 'spilling tea at a house party', 'buying rounds for strangers', 'losing your voice at karaoke', 'late-night street food chaos', 'getting caught in a white lie', 'secret burner accounts', 'hidden camera roll albums', 'staying out until sunrise', 'liquid courage confessions', 'surviving back-to-back shots', 'party dares gone wrong', 'unfiltered afterparty stories']
+        }
+      }
+    };
+
+    function getPromptFromBank(mode, type, index, lang) {
+      const coreList = coreBank[mode][type][lang];
+      if (index < coreList.length) {
+        return coreList[index];
+      }
+
+      const offset = index - coreList.length;
+      const mat = expansionMatrix[mode];
+      const templates = type === 'truth' ? mat.truthTemplates[lang] : mat.dareTemplates[lang];
+      const topics = mat.topics[lang];
+
+      const tIdx = offset % templates.length;
+      const topicAIdx = Math.floor(offset / templates.length) % topics.length;
+      const topicBIdx = (topicAIdx + 1 + (Math.floor(offset / (templates.length * topics.length)) % (topics.length - 1))) % topics.length;
+
+      return templates[tIdx](topics[topicAIdx], topics[topicBIdx]);
+    }
+
+    // 初始化頁面
+    window.addEventListener('DOMContentLoaded', () => {
+      setLanguage('tc');
+      setPlayerCount(4);
+      selectMode('Relax');
+    });
+  </script>
+</body>
+</html>
